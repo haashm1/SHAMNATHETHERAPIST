@@ -160,10 +160,12 @@ export async function getBookings() {
     
     // Sort by date DESC, time ASC
     bookings.sort((a, b) => {
-      if (a.booking_date !== b.booking_date) {
-        return b.booking_date.localeCompare(a.booking_date);
+      const aDate = a.booking_date || '';
+      const bDate = b.booking_date || '';
+      if (aDate !== bDate) {
+        return bDate.localeCompare(aDate);
       }
-      return a.booking_time.localeCompare(b.booking_time);
+      return (a.booking_time || '').localeCompare(b.booking_time || '');
     });
     
     return bookings;
@@ -257,8 +259,10 @@ export async function getCaseSheets() {
     
     // Sort by date DESC, created_at DESC
     cases.sort((a, b) => {
-      if (a.case_date !== b.case_date) {
-        return b.case_date.localeCompare(a.case_date);
+      const aDate = a.case_date || '';
+      const bDate = b.case_date || '';
+      if (aDate !== bDate) {
+        return bDate.localeCompare(aDate);
       }
       const aTime = a.created_at || '';
       const bTime = b.created_at || '';
