@@ -261,7 +261,7 @@ app.post('/api/profile', upload.single('photo'), async (req, res) => {
     } else {
       // Create new profile
       if (!profileData.photo_url) {
-        profileData.photo_url = '/uploads/default-doctor.jpg';
+        profileData.photo_url = '/therapist-hero-cutout.png';
       }
       const newProfile = await createProfile(profileData);
       res.json({ message: 'Profile created successfully!', profile: newProfile });

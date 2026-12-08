@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { User, Phone, Mail, FileText, Calendar, ChevronRight, Clock, Plus, Trash2 } from 'lucide-react';
 
 const formatDateToDMY = (dateStr) => {

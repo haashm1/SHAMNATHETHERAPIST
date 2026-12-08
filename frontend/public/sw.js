@@ -1,6 +1,4 @@
-const CACHE_NAME = 'shamna-therapist-pwa-v1';
-
-self.addEventListener('install', (event) => {
+self.addEventListener('install', () => {
   self.skipWaiting();
 });
 
@@ -9,11 +7,13 @@ self.addEventListener('activate', (event) => {
 });
 
 self.addEventListener('fetch', (event) => {
+  if (event.request.method !== 'GET') return;
   // Always network-first so updates are seen immediately
   event.respondWith(
     fetch(event.request)
-      .catch(() => {
-        return caches.match(event.request);
+      .catch(async () => {
+        const cached = await caches.match(event.request);
+        return cached || Response.error();
       })
   );
 });

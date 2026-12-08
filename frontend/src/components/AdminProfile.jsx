@@ -154,12 +154,12 @@ export default function AdminProfile({ profile, onProfileUpdate }) {
         <h3 style={{ fontSize: '1.2rem', marginBottom: '0.5rem' }}>Profile Photo</h3>
         <div style={{ position: 'relative' }}>
           <img 
-            src={photoPreview || '/uploads/default-doctor.jpg'} 
+            src={photoPreview || '/therapist-hero-cutout.png'} 
             alt="Psychologist headshot" 
             className="preview-avatar"
             onError={(e) => {
               e.target.onerror = null;
-              e.target.src = '/default-doctor.jpg';
+              e.target.src = '/therapist-hero-cutout.png';
             }}
           />
           <div className="upload-file-btn" style={{ position: 'absolute', bottom: '10px', right: '10px' }}>

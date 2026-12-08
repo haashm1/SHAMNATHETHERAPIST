@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import BookingModal from './components/BookingModal';
@@ -7,7 +7,7 @@ import AdminBookings from './components/AdminBookings';
 import CaseSheetEditor from './components/CaseSheetEditor';
 import AdminClients from './components/AdminClients';
 import MaintenancePage from './components/MaintenancePage';
-import { Lock, LogOut, Calendar, User, FileText, CheckCircle } from 'lucide-react';
+import { Lock, LogOut, Calendar, User, FileText } from 'lucide-react';
 
 export default function App() {
   const [view, setView] = useState('client'); // client | admin
@@ -86,7 +86,7 @@ export default function App() {
   const fetchBookings = () => {
     fetch(`${backendUrl}/api/bookings`)
       .then(res => res.json())
-      .then(data => setBookings(data))
+      .then(data => setBookings(Array.isArray(data) ? data : []))
       .catch(err => console.error("Error fetching bookings:", err));
   };
 

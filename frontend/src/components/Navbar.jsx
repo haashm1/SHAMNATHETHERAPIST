@@ -1,7 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { Calendar, LayoutDashboard, Menu, X } from 'lucide-react';
 
-export default function Navbar({ currentView, onViewChange, psychologistName, onBookClick, profile }) {
+export default function Navbar({ currentView, onViewChange, psychologistName, onBookClick }) {
   const [activeLink, setActiveLink] = useState('home');
   const [menuOpen, setMenuOpen] = useState(false);
   const [showMobileBook, setShowMobileBook] = useState(false);

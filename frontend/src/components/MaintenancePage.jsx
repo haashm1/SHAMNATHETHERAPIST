@@ -1,7 +1,6 @@
-import React from 'react';
 import { Phone, Mail, RefreshCw, Lock } from 'lucide-react';
 
-export default function MaintenancePage({ onRetry, onAdminLogin, error }) {
+export default function MaintenancePage({ onRetry, onAdminLogin }) {
   const whatsappUrl = 'https://wa.me/919876543210';
   const phoneNumber = '+91 98765 43210';
   const emailAddress = 'therapist.shamna@gmail.com';

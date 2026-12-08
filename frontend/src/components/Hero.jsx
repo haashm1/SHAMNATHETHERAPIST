@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { 
   ArrowRight, 
   Calendar,
@@ -109,7 +109,7 @@ function CountStatCard({ value, label, onClick, title }) {
   );
 }
 
-export default function Hero({ profile, onBookClick, onAdminClick }) {
+export default function Hero({ profile, onBookClick }) {
   const heroRef = useRef(null);
 
   // Scroll reveal animation observer (disappearing to appearing on scroll)
@@ -152,7 +152,6 @@ export default function Hero({ profile, onBookClick, onAdminClick }) {
   // Stats fallback
   const totalConsultations = profile.total_consultations || '8,000+';
   const casesResolved = profile.cases_resolved || '8,000+';
-  const clientSatisfaction = profile.client_satisfaction || '100%';
 
   const defaultSpecialties = [
     'Behavioral Concerns',
