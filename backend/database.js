@@ -18,7 +18,7 @@ function getInMemoryDefaults() {
       contact_phone: '+91 98765 43210',
       contact_whatsapp: '+91 98765 43210',
       contact_linkedin: 'https://linkedin.com/in/shamna-therapist',
-      address: 'Manjeri, Malappuram, Kerala, India',
+      address: 'HelloMind Psychological Counselling Centre, First Floor, Falcon Plaza Building, Rajiv Gandhi Bypass Road, Near Malabar Hospital, Thurakkal, Manjeri - 676121, Kerala, India',
       meet_link: '',
       available_slots: '',
       unavailable_dates: '',

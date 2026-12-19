@@ -262,11 +262,11 @@ export default function Hero({ profile, onBookClick }) {
 
               {/* Location */}
               <a 
-                href={`https://maps.google.com/?q=${encodeURIComponent(profile.address || 'Manjeri, Malappuram, Kerala, India')}`}
+                href="https://www.google.com/maps/place/HelloMind+Psychological+Counselling+Centre/@11.1223783,76.1096491,19z/data=!4m6!3m5!1s0x3ba637f60af48ecb:0x898181d65bc19167!8m2!3d11.1225195!4d76.1100136!16s%2Fg%2F11zd3xr_qx!18m1!1e1?entry=ttu"
                 target="_blank" 
                 rel="noopener noreferrer"
                 className="editorial-contact-link"
-                title={`Clinic Location: ${profile.address || 'Manjeri, Malappuram, Kerala'}`}
+                title="Offline Clinic: HelloMind Psychological Counselling Centre, Thurakkal, Manjeri"
               >
                 <MapPin size={16} />
                 <span>Location</span>
@@ -573,7 +573,7 @@ export default function Hero({ profile, onBookClick }) {
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.2V10.9H6.46M7.83 6.45c-.9 0-1.63.73-1.63 1.63s.73 1.63 1.63 1.63c.9 0 1.63-.73 1.63-1.63s-.73-1.63-1.63-1.63z"/></svg>
                   <span>LinkedIn</span>
                 </a>
-                <a href="https://maps.google.com/?q=HelloMind+Clinic,Falcon+Plaza+Building,Rajiv+Gandhi+Bypass+Road,Thurakkal,Manjeri,Kerala+676121" target="_blank" rel="noopener noreferrer" className="contact-quick-btn">
+                <a href="https://www.google.com/maps/place/HelloMind+Psychological+Counselling+Centre/@11.1223783,76.1096491,19z/data=!4m6!3m5!1s0x3ba637f60af48ecb:0x898181d65bc19167!8m2!3d11.1225195!4d76.1100136!16s%2Fg%2F11zd3xr_qx!18m1!1e1?entry=ttu" target="_blank" rel="noopener noreferrer" className="contact-quick-btn">
                   <MapPin size={16} />
                   <span>Manjeri Clinic</span>
                 </a>
