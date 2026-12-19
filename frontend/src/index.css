@@ -2021,8 +2021,118 @@ button {
 
 /* Local Clinical Care & FAQ Section (SEO: Manjeri, Malappuram, Mind Therapy) */
 .editorial-faq-section {
-  padding: 6.5rem 0;
-  background-color: #FFFFFF;
+  padding: 1.5rem 0 0 0;
+  background-color: transparent;
+}
+
+.faq-accordion-box {
+  background: #FAF6F0;
+  border: 1px solid rgba(176, 142, 115, 0.35);
+  border-radius: 18px;
+  overflow: hidden;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.faq-accordion-box:hover,
+.faq-accordion-box.is-expanded {
+  border-color: #8B5E3C;
+  box-shadow: 0 12px 32px rgba(62, 39, 24, 0.08);
+}
+
+.faq-accordion-trigger {
+  width: 100%;
+  background: transparent;
+  border: none;
+  padding: 1.5rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.faq-accordion-title-group {
+  flex: 1;
+  min-width: 0;
+}
+
+.faq-accordion-title-group .editorial-section-label {
+  margin-bottom: 0.25rem;
+}
+
+.faq-accordion-heading {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(1.15rem, 2vw, 1.5rem);
+  font-weight: 700;
+  color: #3E2718;
+  margin: 0;
+  line-height: 1.3;
+}
+
+.faq-accordion-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+  background: #FFFFFF;
+  color: #3E2718;
+  border: 1px solid rgba(176, 142, 115, 0.45);
+  padding: 0.6rem 1.1rem;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.faq-accordion-trigger:hover .faq-accordion-toggle {
+  background: #3E2718;
+  color: #FFFFFF;
+  border-color: #3E2718;
+}
+
+.faq-accordion-chevron {
+  transition: transform 0.3s ease;
+}
+
+.faq-accordion-box.is-expanded .faq-accordion-chevron {
+  transform: rotate(180deg);
+}
+
+.faq-accordion-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.faq-accordion-box.is-expanded .faq-accordion-panel {
+  grid-template-rows: 1fr;
+}
+
+.faq-accordion-inner {
+  overflow: hidden;
+}
+
+.faq-accordion-inner .editorial-faq-grid {
+  padding: 0 2rem 2rem 2rem;
+  border-top: 1px solid rgba(176, 142, 115, 0.22);
+  padding-top: 1.75rem;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.25rem;
+}
+
+@media (max-width: 768px) {
+  .faq-accordion-trigger {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1.25rem;
+    gap: 0.9rem;
+  }
+
+  .faq-accordion-inner .editorial-faq-grid {
+    padding: 1.25rem;
+    grid-template-columns: 1fr;
+  }
 }
 
 .editorial-faq-grid {
@@ -2039,31 +2149,31 @@ button {
 }
 
 .editorial-faq-card {
-  background: #FAF6F0;
-  border: 1px solid rgba(200, 180, 160, 0.45);
-  border-radius: 16px;
-  padding: 2rem;
-  transition: all 0.3s ease;
+  background: #FFFFFF;
+  border: 1px solid rgba(200, 180, 160, 0.4);
+  border-radius: 14px;
+  padding: 1.5rem;
+  transition: all 0.25s ease;
 }
 
 .editorial-faq-card:hover {
   border-color: #8B5E3C;
-  transform: translateY(-3px);
-  box-shadow: 0 10px 24px rgba(62, 39, 24, 0.06);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(62, 39, 24, 0.05);
 }
 
 .editorial-faq-card h3 {
   font-family: 'Playfair Display', Georgia, serif;
-  font-size: 1.22rem;
+  font-size: 1.12rem;
   color: #3E2718;
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.6rem;
   line-height: 1.35;
 }
 
 .editorial-faq-card p {
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   color: #5C4A3E;
-  line-height: 1.65;
+  line-height: 1.6;
   margin: 0;
 }
 

@@ -8,7 +8,8 @@ import {
   Phone,
   Sparkles,
   Users,
-  Compass
+  Compass,
+  ChevronDown
 } from 'lucide-react';
 
 
@@ -111,6 +112,7 @@ function CountStatCard({ value, label, onClick, title }) {
 
 export default function Hero({ profile, onBookClick }) {
   const heroRef = useRef(null);
+  const [faqExpanded, setFaqExpanded] = useState(false);
 
   // Scroll reveal animation observer (disappearing to appearing on scroll)
   useEffect(() => {
@@ -511,53 +513,6 @@ export default function Hero({ profile, onBookClick }) {
         </div>
       </section>
 
-      {/* LOCAL CARE & FAQ SECTION (SEO: Psychologist & Therapist Manjeri, Malappuram) */}
-      <section className="editorial-faq-section" id="faq">
-        <div className="container">
-          <div className="editorial-section-header scroll-reveal">
-            <p className="editorial-section-label">PSYCHOLOGICAL CARE &amp; MIND WELLNESS</p>
-            <h2 className="editorial-section-heading">Shamna &mdash; Consultant Psychologist in Manjeri, Malappuram &amp; Online Worldwide</h2>
-          </div>
-
-          <div className="editorial-faq-grid">
-            <div className="editorial-faq-card scroll-reveal">
-              <h3>Why is Shamna considered one of the best psychologists in Manjeri &amp; Malappuram?</h3>
-              <p>
-                With 8,000+ consultations attended, Shamna is a trusted Consultant Psychologist &amp; Therapist sought by clients looking for the <strong>best psychologist in Manjeri and Malappuram</strong>, as well as from <strong>Kozhikode</strong> and worldwide. Specialising in Cognitive Behavioural Therapy (CBT), anxiety, OCD, depression, child guidance, and relationship counselling, she offers compassionate care in both <strong>Malayalam and English</strong>.
-              </p>
-            </div>
-
-            <div className="editorial-faq-card scroll-reveal">
-              <h3>Where is the clinic located &amp; is the best online therapy available worldwide?</h3>
-              <p>
-                In-person (offline) psychological counselling is conducted exclusively at <strong>HelloMind Psychological Counselling Clinic, Manjeri</strong> (First Floor, Falcon Plaza Building, Rajiv Gandhi Bypass Road, Near Malabar Hospital, Thurakkal, Manjeri – 676121)—one of the best counselling clinics in Manjeri &amp; Malappuram, also accessible from Kozhikode. For offline booking, call or WhatsApp <a href="tel:+916235901902" style={{ color: 'var(--accent)', fontWeight: 600 }}>+91 6235 901 902</a>. Confidential <strong>online video consultations</strong> are available all over the world via <strong>www.shamnathetherapist.in</strong>.
-              </p>
-            </div>
-
-            <div className="editorial-faq-card scroll-reveal">
-              <h3>Are counselling sessions available in Malayalam?</h3>
-              <p>
-                Yes. Therapy and psychological assessments are offered fluently in <strong>Malayalam and English</strong>, enabling clients across Kerala and the global Malayali diaspora to comfortably communicate and explore emotional healing in their native language.
-              </p>
-            </div>
-
-            <div className="editorial-faq-card scroll-reveal">
-              <h3>Feeling mentally down, anxious, or overwhelmed?</h3>
-              <p>
-                You don&apos;t have to carry it alone. Speaking with a qualified psychologist in a safe, confidential space helps untangle heavy emotions, stress, low mood, and overthinking using evidence-based CBT and compassionate care.
-              </p>
-            </div>
-
-            <div className="editorial-faq-card scroll-reveal">
-              <h3>How can I book an appointment with therapist Shamna?</h3>
-              <p>
-                Booking is instant. Click <strong>&quot;Book a Consultation&quot;</strong> on this website to choose an online video session (or message via <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent)', fontWeight: 600 }}>WhatsApp</a>) or an offline visit at HelloMind Clinic, Manjeri (<a href="tel:+916235901902" style={{ color: 'var(--accent)', fontWeight: 600 }}>+91 6235 901 902</a>).
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* RESOURCES & CONTACT PROMPT (Anchor #resources & #contact) */}
       <section className="editorial-contact-section" id="contact">
         <div className="container">
@@ -653,6 +608,73 @@ export default function Hero({ profile, onBookClick }) {
                 <button onClick={onBookClick} className="editorial-btn-book-primary" style={{ width: '100%', justifyContent: 'center' }}>
                   <Calendar size={18} /> Book a Consultation
                 </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* LOCAL CARE & FAQ SECTION (Bottom expandable horizontal box — full text always in DOM for SEO) */}
+      <section className="editorial-faq-section" id="faq">
+        <div className="container">
+          <div className={`faq-accordion-box scroll-reveal ${faqExpanded ? 'is-expanded' : ''}`}>
+            <button
+              type="button"
+              className="faq-accordion-trigger"
+              onClick={() => setFaqExpanded(prev => !prev)}
+              aria-expanded={faqExpanded}
+              aria-controls="faq-expandable-panel"
+            >
+              <div className="faq-accordion-title-group">
+                <p className="editorial-section-label">PSYCHOLOGICAL CARE &amp; FAQ</p>
+                <h2 className="faq-accordion-heading">
+                  Shamna &mdash; Consultant Psychologist in Manjeri, Malappuram &amp; Online Worldwide
+                </h2>
+              </div>
+              <span className="faq-accordion-toggle">
+                <span>{faqExpanded ? 'Hide Details' : 'Read FAQ & Clinic Info'}</span>
+                <ChevronDown size={18} className="faq-accordion-chevron" />
+              </span>
+            </button>
+
+            <div id="faq-expandable-panel" className="faq-accordion-panel">
+              <div className="faq-accordion-inner">
+                <div className="editorial-faq-grid">
+                  <div className="editorial-faq-card">
+                    <h3>Why is Shamna considered one of the best psychologists in Manjeri &amp; Malappuram?</h3>
+                    <p>
+                      With 8,000+ consultations attended, Shamna is a trusted Consultant Psychologist &amp; Therapist sought by clients looking for the <strong>best psychologist in Manjeri and Malappuram</strong>, as well as from <strong>Kozhikode</strong> and worldwide. Specialising in Cognitive Behavioural Therapy (CBT), anxiety, OCD, depression, child guidance, and relationship counselling, she offers compassionate care in both <strong>Malayalam and English</strong>.
+                    </p>
+                  </div>
+
+                  <div className="editorial-faq-card">
+                    <h3>Where is the clinic located &amp; is the best online therapy available worldwide?</h3>
+                    <p>
+                      In-person (offline) psychological counselling is conducted exclusively at <strong>HelloMind Psychological Counselling Clinic, Manjeri</strong> (First Floor, Falcon Plaza Building, Rajiv Gandhi Bypass Road, Near Malabar Hospital, Thurakkal, Manjeri – 676121)—one of the best counselling clinics in Manjeri &amp; Malappuram, also accessible from Kozhikode. For offline booking, call or WhatsApp <a href="tel:+916235901902" style={{ color: 'var(--accent)', fontWeight: 600 }}>+91 6235 901 902</a>. Confidential <strong>online video consultations</strong> are available all over the world via <strong>www.shamnathetherapist.in</strong>.
+                    </p>
+                  </div>
+
+                  <div className="editorial-faq-card">
+                    <h3>Are counselling sessions available in Malayalam?</h3>
+                    <p>
+                      Yes. Therapy and psychological assessments are offered fluently in <strong>Malayalam and English</strong>, enabling clients across Kerala and the global Malayali diaspora to comfortably communicate and explore emotional healing in their native language.
+                    </p>
+                  </div>
+
+                  <div className="editorial-faq-card">
+                    <h3>Feeling mentally down, anxious, or overwhelmed?</h3>
+                    <p>
+                      You don&apos;t have to carry it alone. Speaking with a qualified psychologist in a safe, confidential space helps untangle heavy emotions, stress, low mood, and overthinking using evidence-based CBT and compassionate care.
+                    </p>
+                  </div>
+
+                  <div className="editorial-faq-card">
+                    <h3>How can I book an appointment with therapist Shamna?</h3>
+                    <p>
+                      Booking is instant. Click <strong>&quot;Book a Consultation&quot;</strong> on this website to choose an online video session (or message via <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent)', fontWeight: 600 }}>WhatsApp</a>) or an offline visit at HelloMind Clinic, Manjeri (<a href="tel:+916235901902" style={{ color: 'var(--accent)', fontWeight: 600 }}>+91 6235 901 902</a>).
+                    </p>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
