@@ -32,8 +32,23 @@ export default function App() {
 
   const [profile, setProfile] = useState(null);
   const [bookings, setBookings] = useState([]);
-  const [showBookingModal, setShowBookingModal] = useState(false);
-  const [prefillData, setPrefillData] = useState(null);
+  const [showBookingModal, setShowBookingModal] = useState(() => {
+    try {
+      const query = new URLSearchParams(window.location.search);
+      return query.get('book') === 'true' || query.get('action') === 'book' || window.location.hash === '#book';
+    } catch {
+      return false;
+    }
+  });
+  const [prefillData, setPrefillData] = useState(() => {
+    try {
+      const query = new URLSearchParams(window.location.search);
+      const mode = query.get('mode');
+      return mode === 'online' || mode === 'offline' ? { consultation_mode: mode } : null;
+    } catch {
+      return null;
+    }
+  });
   const [activeAdminTab, setActiveAdminTab] = useState('bookings'); // bookings | profile | cases
   const [selectedBookingForCase, setSelectedBookingForCase] = useState(null);
 

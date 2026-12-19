@@ -622,6 +622,51 @@ app.post('/api/bookings/:id/email-link', async (req, res) => {
   }
 });
 
+// Public real-time slot availability endpoint (for direct booking & browser/AI assistants)
+app.get('/api/availability', async (req, res) => {
+  try {
+    const psyId = parseInt(req.query.psychologist_id, 10) || 1;
+    const now = new Date();
+    const defaultDate = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+    const targetDate = /^\d{4}-\d{2}-\d{2}$/.test(req.query.date || '') ? req.query.date : defaultDate;
+
+    const [profile, bookings] = await Promise.all([getProfile(psyId), getBookings()]);
+    const allSlots = profile?.available_slots
+      ? profile.available_slots.split(',').map(s => s.trim()).filter(Boolean)
+      : ['09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00'];
+    const unavailableDates = profile?.unavailable_dates
+      ? profile.unavailable_dates.split(',').map(d => d.trim()).filter(Boolean)
+      : [];
+
+    const isUnavailableDate = unavailableDates.includes(targetDate);
+    const bookedSlots = bookings
+      .filter(b => b.booking_date === targetDate && b.status !== 'cancelled' && parseInt(b.psychologist_id, 10) === psyId)
+      .map(b => b.booking_time);
+
+    const availableSlots = isUnavailableDate
+      ? []
+      : allSlots.filter(slot => !bookedSlots.includes(slot));
+
+    res.json({
+      psychologist: profile?.name || 'Shamna',
+      psychologist_id: psyId,
+      date: targetDate,
+      duration_minutes: 50,
+      working_hours: '09:00 - 17:00 IST (Mon-Sat)',
+      consultation_modes: ['online', 'offline'],
+      offline_clinic: 'HelloMind Psychological Counselling Centre, First Floor, Falcon Plaza Building, Rajiv Gandhi Bypass Road, Near Malabar Hospital, Thurakkal, Manjeri - 676121',
+      offline_booking_phone: '+91 6235 901 902',
+      online_booking_url: 'https://www.shamnathetherapist.in/?book=true',
+      is_unavailable_date: isUnavailableDate,
+      available_slots: availableSlots,
+      booked_slots: bookedSlots
+    });
+  } catch (err) {
+    console.error('Error fetching availability:', err);
+    res.status(500).json({ error: 'Database error fetching availability.' });
+  }
+});
+
 // Diagnostics endpoint to check Firebase setup
 app.get('/api/status', (req, res) => {
   res.json(firebaseStatus);

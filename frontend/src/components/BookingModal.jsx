@@ -25,10 +25,18 @@ export default function BookingModal({ onClose, prefillData }) {
   const [clientName, setClientName] = useState(prefillData?.client_name || '');
   const [clientEmail, setClientEmail] = useState(prefillData?.client_email || '');
   const [clientPhone, setClientPhone] = useState(prefillData?.client_phone || '');
-  const [bookingDate, setBookingDate] = useState('');
+  const [bookingDate, setBookingDate] = useState(() => {
+    const now = new Date();
+    if (now.getHours() >= 16) {
+      now.setDate(now.getDate() + 1);
+    }
+    return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+  });
   const [bookingTime, setBookingTime] = useState('');
   const [notes, setNotes] = useState('');
-  const [consultationMode, setConsultationMode] = useState('online'); // 'online' | 'offline'
+  const [consultationMode, setConsultationMode] = useState(
+    prefillData?.consultation_mode === 'offline' ? 'offline' : 'online'
+  ); // 'online' | 'offline'
   
   const [existingBookings, setExistingBookings] = useState([]);
   const [psychologists, setPsychologists] = useState([]);
@@ -718,6 +726,8 @@ export default function BookingModal({ onClose, prefillData }) {
                               type="button"
                               className={`slot-item ${bookingTime === slot ? 'selected' : ''} ${isBooked ? 'disabled' : ''}`}
                               disabled={isBooked}
+                              aria-pressed={bookingTime === slot}
+                              aria-label={isBooked ? `${slot} unavailable` : `Select ${slot} slot`}
                               onClick={() => setBookingTime(slot)}
                             >
                               <Clock size={12} style={{ marginRight: '4px', display: 'inline' }} />
