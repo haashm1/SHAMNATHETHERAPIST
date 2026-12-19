@@ -501,21 +501,21 @@ export default function Hero({ profile, onBookClick }) {
         <div className="container">
           <div className="editorial-section-header scroll-reveal">
             <p className="editorial-section-label">PSYCHOLOGICAL CARE &amp; MIND WELLNESS</p>
-            <h2 className="editorial-section-heading">Consultant Psychologist &amp; Therapist in Manjeri, Malappuram</h2>
+            <h2 className="editorial-section-heading">Shamna &mdash; Consultant Psychologist in Manjeri, Malappuram &amp; Online Worldwide</h2>
           </div>
 
           <div className="editorial-faq-grid">
             <div className="editorial-faq-card scroll-reveal">
-              <h3>Who is Consultant Psychologist Shamna in Manjeri?</h3>
+              <h3>Who is Consultant Psychologist Shamna?</h3>
               <p>
-                Shamna is a certified consultant psychologist and therapist based in Manjeri, Malappuram (Kerala). Specialising in Cognitive Behavioural Therapy (CBT), emotional wellness, anxiety, depression, and relationship dynamics, she provides confidential offline care at Manjeri and online therapy worldwide in both <strong>Malayalam and English</strong>.
+                Shamna is a certified consultant psychologist and therapist with 8,000+ consultations attended, trusted by clients across <strong>Manjeri, Malappuram, Kozhikode</strong>, and worldwide. Specialising in Cognitive Behavioural Therapy (CBT), anxiety, depression, child guidance, and relationship dynamics, she provides confidential care in both <strong>Malayalam and English</strong>.
               </p>
             </div>
 
             <div className="editorial-faq-card scroll-reveal">
               <h3>Where is the clinic located &amp; is online therapy available?</h3>
               <p>
-                In-person (offline) psychological counselling is conducted exclusively at <strong>HelloMind Clinic, Manjeri</strong> (First Floor, Falcon Plaza Building, Rajiv Gandhi Bypass Road, Near Malabar Hospital, Thurakkal, Manjeri – 676121; no other offline branches). For offline booking, call or WhatsApp <a href="tel:+916235901902" style={{ color: 'var(--accent)', fontWeight: 600 }}>+91 6235 901 902</a>. Secure <strong>online video therapy sessions</strong> are available worldwide via <strong>www.shamnathetherapist.in</strong>.
+                In-person (offline) psychological counselling is conducted exclusively at <strong>HelloMind Clinic, Manjeri</strong> (First Floor, Falcon Plaza Building, Rajiv Gandhi Bypass Road, Near Malabar Hospital, Thurakkal, Manjeri – 676121), easily reachable from Malappuram and Kozhikode. For offline booking, call or WhatsApp <a href="tel:+916235901902" style={{ color: 'var(--accent)', fontWeight: 600 }}>+91 6235 901 902</a>. Confidential <strong>online video therapy</strong> is available all over the world via <strong>www.shamnathetherapist.in</strong>.
               </p>
             </div>
 
@@ -580,21 +580,58 @@ export default function Hero({ profile, onBookClick }) {
               </div>
 
               {/* Offline Clinic Partner Card: HelloMind Manjeri */}
-              <div style={{ marginTop: '1.35rem', padding: '1rem 1.15rem', borderRadius: '12px', background: 'rgba(255, 255, 255, 0.72)', border: '1px solid rgba(176, 142, 115, 0.28)', display: 'flex', alignItems: 'center', gap: '1rem', flexWrap: 'wrap' }}>
-                <a href="https://hellomindclinics.com/" target="_blank" rel="noopener noreferrer" title="HelloMind Psychological Counselling Clinic, Manjeri" style={{ display: 'inline-flex', alignItems: 'center', flexShrink: 0, background: '#ffffff', padding: '0.4rem 0.65rem', borderRadius: '8px', border: '1px solid rgba(62, 39, 24, 0.08)' }}>
-                  <img src="/hellomind-logo.png" alt="HelloMind Clinic Manjeri Logo" style={{ height: '32px', width: 'auto', objectFit: 'contain', display: 'block' }} />
+              <div style={{
+                marginTop: '1.5rem',
+                padding: '1.15rem 1.25rem',
+                borderRadius: '14px',
+                background: 'linear-gradient(135deg, rgba(255,255,255,0.92) 0%, rgba(250,246,240,0.96) 100%)',
+                border: '1px solid rgba(176, 142, 115, 0.35)',
+                boxShadow: '0 8px 24px rgba(62, 39, 24, 0.06)',
+                display: 'flex',
+                alignItems: 'flex-start',
+                gap: '1.1rem',
+                flexWrap: 'wrap'
+              }}>
+                <a
+                  href="https://hellomindclinics.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title="HelloMind Psychological Counselling Clinic, Manjeri"
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    flexShrink: 0,
+                    background: '#ffffff',
+                    padding: '0.55rem 0.8rem',
+                    borderRadius: '10px',
+                    border: '1px solid rgba(62, 39, 24, 0.08)',
+                    boxShadow: '0 2px 8px rgba(62, 39, 24, 0.04)'
+                  }}
+                >
+                  <img src="/hellomind-logo.png" alt="HelloMind Clinic Manjeri Logo" style={{ height: '34px', width: 'auto', objectFit: 'contain', display: 'block' }} />
                 </a>
-                <div style={{ flex: 1, minWidth: '220px', fontSize: '0.84rem', lineHeight: 1.5, color: 'var(--text-secondary)' }}>
-                  <div style={{ fontWeight: 700, color: 'var(--text-primary)' }}>
-                    Offline Consultations at <a href="https://hellomindclinics.com/" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent)', textDecoration: 'underline' }}>HelloMind Clinic, Manjeri</a>
+                <div style={{ flex: 1, minWidth: '230px', fontSize: '0.84rem', lineHeight: 1.55, color: 'var(--text-secondary)' }}>
+                  <div style={{ fontSize: '0.68rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--accent)', marginBottom: '0.15rem' }}>
+                    In-Person Clinic &middot; Manjeri (Serving Malappuram &amp; Kozhikode)
                   </div>
-                  <div>First Floor, Falcon Plaza Building, Rajiv Gandhi Bypass Road, Near Malabar Hospital, Thurakkal, Manjeri &ndash; 676121</div>
-                  <div style={{ marginTop: '0.25rem', display: 'flex', flexWrap: 'wrap', gap: '0.75rem', alignItems: 'center' }}>
-                    <span><strong>Offline Booking:</strong> <a href="tel:+916235901902" style={{ color: 'var(--accent)', fontWeight: 700 }}>+91 6235 901 902</a></span>
-                    <span>&middot;</span>
-                    <span><a href="https://wa.me/916235901902" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent)', fontWeight: 600 }}>WhatsApp Clinic</a></span>
-                    <span>&middot;</span>
-                    <span>9:00 AM &ndash; 5:00 PM</span>
+                  <div style={{ fontWeight: 700, fontSize: '0.96rem', color: 'var(--text-primary)' }}>
+                    <a href="https://hellomindclinics.com/" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--text-primary)', textDecoration: 'none' }}>
+                      HelloMind Psychological Counselling Clinic
+                    </a>
+                  </div>
+                  <div style={{ marginTop: '0.15rem' }}>
+                    First Floor, Falcon Plaza Building, Rajiv Gandhi Bypass Road, Near Malabar Hospital, Thurakkal, Manjeri &ndash; 676121
+                  </div>
+                  <div style={{ marginTop: '0.6rem', display: 'flex', flexWrap: 'wrap', gap: '0.5rem', alignItems: 'center' }}>
+                    <a href="tel:+916235901902" className="contact-quick-btn" style={{ padding: '0.35rem 0.75rem', fontSize: '0.78rem', fontWeight: 700 }}>
+                      <Phone size={13} /> Offline Booking: +91 6235 901 902
+                    </a>
+                    <a href="https://wa.me/916235901902" target="_blank" rel="noopener noreferrer" className="contact-quick-btn" style={{ padding: '0.35rem 0.75rem', fontSize: '0.78rem' }}>
+                      WhatsApp Clinic
+                    </a>
+                    <span style={{ fontSize: '0.76rem', color: 'var(--text-light)', fontWeight: 500 }}>
+                      Mon&ndash;Sat &middot; 9:00 AM &ndash; 5:00 PM
+                    </span>
                   </div>
                 </div>
               </div>
