@@ -1437,7 +1437,9 @@ button {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  padding-bottom: 0.5rem;
+  padding-bottom: 5.25rem;
+  position: relative;
+  z-index: 6;
 }
 
 .editorial-hero-title {
@@ -1510,12 +1512,14 @@ button {
   transform: translateX(4px);
 }
 
-/* Contact Strip (Email, Call, WhatsApp, LinkedIn, Location) */
+/* Contact Strip (Email, Call, WhatsApp, LinkedIn, Instagram, Location) */
 .editorial-contact-strip {
   display: inline-flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 0.75rem 0.9rem;
+  gap: 0.55rem 0.7rem;
+  position: relative;
+  z-index: 6;
 }
 
 .editorial-contact-link {
@@ -1642,6 +1646,7 @@ button {
   overflow: hidden;
   line-height: 0;
   margin-bottom: -2px;
+  pointer-events: none;
 }
 
 .editorial-wave-svg {
