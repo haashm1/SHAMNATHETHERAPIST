@@ -580,59 +580,46 @@ export default function Hero({ profile, onBookClick }) {
               </div>
 
               {/* Offline Clinic Partner Card: HelloMind Manjeri */}
-              <div style={{
-                marginTop: '1.5rem',
-                padding: '1.15rem 1.25rem',
-                borderRadius: '14px',
-                background: 'linear-gradient(135deg, rgba(255,255,255,0.92) 0%, rgba(250,246,240,0.96) 100%)',
-                border: '1px solid rgba(176, 142, 115, 0.35)',
-                boxShadow: '0 8px 24px rgba(62, 39, 24, 0.06)',
-                display: 'flex',
-                alignItems: 'flex-start',
-                gap: '1.1rem',
-                flexWrap: 'wrap'
-              }}>
-                <a
-                  href="https://hellomindclinics.com/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  title="HelloMind Psychological Counselling Clinic, Manjeri"
-                  style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    flexShrink: 0,
-                    background: '#ffffff',
-                    padding: '0.55rem 0.8rem',
-                    borderRadius: '10px',
-                    border: '1px solid rgba(62, 39, 24, 0.08)',
-                    boxShadow: '0 2px 8px rgba(62, 39, 24, 0.04)'
-                  }}
-                >
-                  <img src="/hellomind-logo.png" alt="HelloMind Clinic Manjeri Logo" style={{ height: '34px', width: 'auto', objectFit: 'contain', display: 'block' }} />
-                </a>
-                <div style={{ flex: 1, minWidth: '230px', fontSize: '0.84rem', lineHeight: 1.55, color: 'var(--text-secondary)' }}>
-                  <div style={{ fontSize: '0.68rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--accent)', marginBottom: '0.15rem' }}>
-                    In-Person Clinic &middot; Manjeri (Serving Malappuram &amp; Kozhikode)
-                  </div>
-                  <div style={{ fontWeight: 700, fontSize: '0.96rem', color: 'var(--text-primary)' }}>
-                    <a href="https://hellomindclinics.com/" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--text-primary)', textDecoration: 'none' }}>
+              <div className="clinic-partner-card">
+                <div className="clinic-partner-header">
+                  <a
+                    href="https://hellomindclinics.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title="HelloMind Psychological Counselling Clinic, Manjeri"
+                    className="clinic-partner-logo-wrap"
+                  >
+                    <img src="/hellomind-logo.png" alt="HelloMind Clinic Manjeri Logo" className="clinic-partner-logo" />
+                  </a>
+                  <div className="clinic-partner-heading">
+                    <div className="clinic-partner-eyebrow">
+                      In-Person Clinic &middot; Manjeri (Serving Malappuram &amp; Kozhikode)
+                    </div>
+                    <a
+                      href="https://hellomindclinics.com/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="clinic-partner-title"
+                    >
                       HelloMind Psychological Counselling Clinic
                     </a>
                   </div>
-                  <div style={{ marginTop: '0.15rem' }}>
-                    First Floor, Falcon Plaza Building, Rajiv Gandhi Bypass Road, Near Malabar Hospital, Thurakkal, Manjeri &ndash; 676121
-                  </div>
-                  <div style={{ marginTop: '0.6rem', display: 'flex', flexWrap: 'wrap', gap: '0.5rem', alignItems: 'center' }}>
-                    <a href="tel:+916235901902" className="contact-quick-btn" style={{ padding: '0.35rem 0.75rem', fontSize: '0.78rem', fontWeight: 700 }}>
-                      <Phone size={13} /> Offline Booking: +91 6235 901 902
-                    </a>
-                    <a href="https://wa.me/916235901902" target="_blank" rel="noopener noreferrer" className="contact-quick-btn" style={{ padding: '0.35rem 0.75rem', fontSize: '0.78rem' }}>
-                      WhatsApp Clinic
-                    </a>
-                    <span style={{ fontSize: '0.76rem', color: 'var(--text-light)', fontWeight: 500 }}>
-                      Mon&ndash;Sat &middot; 9:00 AM &ndash; 5:00 PM
-                    </span>
-                  </div>
+                </div>
+
+                <p className="clinic-partner-address">
+                  First Floor, Falcon Plaza Building, Rajiv Gandhi Bypass Road, Near Malabar Hospital, Thurakkal, Manjeri &ndash; 676121
+                </p>
+
+                <div className="clinic-partner-actions">
+                  <a href="tel:+916235901902" className="contact-quick-btn">
+                    <Phone size={14} /> Offline Booking: +91 6235 901 902
+                  </a>
+                  <a href="https://wa.me/916235901902" target="_blank" rel="noopener noreferrer" className="contact-quick-btn">
+                    WhatsApp Clinic
+                  </a>
+                  <span className="clinic-partner-hours">
+                    Mon&ndash;Sat &middot; 9:00 AM &ndash; 5:00 PM
+                  </span>
                 </div>
               </div>
             </div>
