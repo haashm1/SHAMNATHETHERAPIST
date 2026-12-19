@@ -322,7 +322,7 @@ export default function BookingModal({ onClose, prefillData }) {
         booking_date: bookingDate,
         booking_time: bookingTime,
         therapist_name: chosenPsy.name || 'Shamna',
-        therapist_phone: chosenPsy.contact_phone || '',
+        therapist_phone: chosenPsy.contact_whatsapp || chosenPsy.contact_phone || '9567622844',
         meet_link: data.booking?.meet_link || '',
         consultation_mode: consultationMode,
         therapist_address: chosenPsy.address || ''
@@ -346,7 +346,7 @@ export default function BookingModal({ onClose, prefillData }) {
       );
 
       // Open WhatsApp automatically
-      const rawPhone = chosenPsy.contact_phone || '9605223399';
+      const rawPhone = chosenPsy.contact_whatsapp || chosenPsy.contact_phone || '9567622844';
       let targetPhone = rawPhone.replace(/\D/g, '');
       if (targetPhone.length === 10) {
         targetPhone = '91' + targetPhone;
@@ -516,7 +516,7 @@ export default function BookingModal({ onClose, prefillData }) {
                         `-----------------------------\n` +
                         `Thank you for booking with us!`
                       );
-                      const rawPhone = confirmedBookingDetails.therapist_phone || '9605223399';
+                      const rawPhone = confirmedBookingDetails.therapist_phone || '9567622844';
                       let targetPhone = rawPhone.replace(/\D/g, '');
                       if (targetPhone.length === 10) {
                         targetPhone = '91' + targetPhone;
@@ -653,11 +653,25 @@ export default function BookingModal({ onClose, prefillData }) {
                     </div>
                   </button>
                 </div>
-                {consultationMode === 'online' && (
-                  <p style={{ fontSize: '0.78rem', color: 'var(--text-light)', marginTop: '0.5rem' }}>
-                    🌐 <strong>Worldwide Video Session:</strong> A secure Google Meet link will be emailed to you before your appointment.
-                  </p>
-                )}
+                {consultationMode === 'online' && (() => {
+                  const activePsy = psychologists.find(p => p.id === parseInt(selectedPsychologistId, 10)) || psychologists[0] || {};
+                  const rawOnlinePhone = activePsy.contact_whatsapp || activePsy.contact_phone || '9567622844';
+                  const onlineDigits = rawOnlinePhone.replace(/\D/g, '');
+                  const onlineWaUrl = rawOnlinePhone.startsWith('http')
+                    ? rawOnlinePhone
+                    : `https://wa.me/${onlineDigits.length === 10 ? '91' + onlineDigits : onlineDigits}`;
+                  const displayOnlinePhone = onlineDigits.length === 10
+                    ? `+91 ${onlineDigits.slice(0, 5)} ${onlineDigits.slice(5)}`
+                    : rawOnlinePhone;
+                  return (
+                    <div style={{ fontSize: '0.78rem', color: 'var(--text-light)', marginTop: '0.5rem', padding: '0.65rem 0.75rem', borderRadius: '8px', background: 'rgba(122,143,117,0.08)', border: '1px solid rgba(122,143,117,0.28)', lineHeight: 1.45 }}>
+                      <div>🌐 <strong style={{ color: 'var(--text-primary)' }}>Worldwide Video Session:</strong> A secure Google Meet link will be emailed to you before your appointment.</div>
+                      <div style={{ marginTop: '0.25rem' }}>
+                        💬 Online Booking WhatsApp: <a href={onlineWaUrl} target="_blank" rel="noopener noreferrer" style={{ color: '#25D366', fontWeight: 700, textDecoration: 'underline' }}>{displayOnlinePhone}</a>
+                      </div>
+                    </div>
+                  );
+                })()}
                 {consultationMode === 'offline' && (
                   <div style={{ fontSize: '0.78rem', color: 'var(--text-light)', marginTop: '0.5rem', padding: '0.65rem 0.75rem', borderRadius: '8px', background: 'rgba(176,142,115,0.08)', border: '1px solid rgba(176,142,115,0.25)', lineHeight: 1.45 }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.3rem' }}>
