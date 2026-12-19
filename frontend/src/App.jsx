@@ -428,42 +428,50 @@ export default function App() {
       </footer>
 
       {/* Floating WhatsApp Chat Button */}
-      {view === 'client' && profile && (
-        <a
-          href={`https://wa.me/${profile.contact_phone ? (profile.contact_phone.replace(/\D/g, '').length === 10 ? '91' + profile.contact_phone.replace(/\D/g, '') : profile.contact_phone.replace(/\D/g, '')) : ''}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          style={{
-            position: 'fixed',
-            bottom: '30px',
-            right: '30px',
-            backgroundColor: '#25D366',
-            color: 'white',
-            borderRadius: '50%',
-            width: '60px',
-            height: '60px',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            boxShadow: '0 4px 16px rgba(37, 211, 102, 0.3)',
-            zIndex: 999,
-            transition: 'var(--transition)'
-          }}
-          onMouseEnter={(e) => {
-            e.currentTarget.style.transform = 'scale(1.1)';
-            e.currentTarget.style.backgroundColor = '#128C7E';
-          }}
-          onMouseLeave={(e) => {
-            e.currentTarget.style.transform = 'scale(1)';
-            e.currentTarget.style.backgroundColor = '#25D366';
-          }}
-          title="Chat on WhatsApp"
-        >
-          <svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor">
-            <path d="M12.012 2c-5.506 0-9.989 4.478-9.99 9.984a9.96 9.96 0 0 0 1.333 4.982L2 22l5.202-1.362a9.927 9.927 0 0 0 4.808 1.226h.003c5.502 0 9.99-4.479 9.991-9.986.002-2.67-1.037-5.18-2.93-7.071c-1.893-1.892-4.407-2.93-7.065-2.927zM6.883 18.06l-.32-.19a8.337 8.337 0 0 1-3.66-6.155c-.015-4.602 3.733-8.355 8.342-8.358a8.318 8.318 0 0 1 5.9 2.449c1.577 1.579 2.445 3.677 2.443 5.908c-.005 4.606-3.753 8.358-8.36 8.358h-.002a8.293 8.293 0 0 1-4.225-1.162l-.303-.18L4.35 19.34l.322-2.585l.178-.291-.013-.016l.169-.272-.169-.148c-.767-1.258-1.185-2.73-1.185-4.218zm9.324-4.838c-.288-.144-1.705-.84-1.968-.936c-.263-.096-.454-.144-.645.144c-.191.288-.741.936-.908 1.127c-.167.191-.334.215-.622.072a7.842 7.842 0 0 1-2.31-1.424a8.665 8.665 0 0 1-1.6-1.993c-.167-.288-.018-.444.126-.587c.129-.129.288-.335.431-.502c.144-.167.191-.288.288-.479c.096-.191.048-.36-.024-.503c-.072-.144-.645-1.554-.884-2.13c-.233-.564-.47-.487-.645-.496l-.551-.01c-.191 0-.502.072-.765.36c-.263.288-1.004.981-1.004 2.394s1.028 2.78 1.171 2.971c.144.191 2.022 3.088 4.9 4.331c.685.295 1.22.471 1.637.603c.688.219 1.314.188 1.808.115c.551-.082 1.705-.697 1.944-1.37c.24-.672.24-1.249.167-1.37c-.072-.121-.263-.193-.551-.337z"/>
-          </svg>
-        </a>
-      )}
+      {view === 'client' && profile && (() => {
+        const rawWa = profile.contact_whatsapp || profile.contact_phone || '9567622844';
+        const waDigits = rawWa.replace(/\D/g, '');
+        const waHref = rawWa.startsWith('http')
+          ? rawWa
+          : `https://wa.me/${waDigits.length === 10 ? '91' + waDigits : waDigits}`;
+        return (
+          <a
+            href={waHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Chat on WhatsApp"
+            style={{
+              position: 'fixed',
+              bottom: '30px',
+              right: '30px',
+              backgroundColor: '#25D366',
+              color: 'white',
+              borderRadius: '50%',
+              width: '60px',
+              height: '60px',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              boxShadow: '0 4px 16px rgba(37, 211, 102, 0.3)',
+              zIndex: 999,
+              transition: 'var(--transition)'
+            }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.transform = 'scale(1.1)';
+              e.currentTarget.style.backgroundColor = '#128C7E';
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.transform = 'scale(1)';
+              e.currentTarget.style.backgroundColor = '#25D366';
+            }}
+            title="Chat on WhatsApp"
+          >
+            <svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" aria-hidden="true">
+              <path d="M12.012 2c-5.506 0-9.989 4.478-9.99 9.984a9.96 9.96 0 0 0 1.333 4.982L2 22l5.202-1.362a9.927 9.927 0 0 0 4.808 1.226h.003c5.502 0 9.99-4.479 9.991-9.986.002-2.67-1.037-5.18-2.93-7.071c-1.893-1.892-4.407-2.93-7.065-2.927zm0 18.211h-.002a8.293 8.293 0 0 1-4.225-1.162l-.303-.18-3.133.821.836-3.05-.197-.314a8.337 8.337 0 0 1-1.275-4.432c.002-4.596 3.743-8.335 8.342-8.335a8.318 8.318 0 0 1 5.9 2.445 8.297 8.297 0 0 1 2.443 5.894c-.003 4.598-3.744 8.337-8.346 8.337zm4.576-6.245c-.251-.126-1.484-.732-1.714-.816-.23-.084-.397-.126-.564.126-.167.251-.648.816-.794.983-.146.167-.293.188-.544.063-.251-.126-1.059-.39-2.017-1.245-.746-.665-1.249-1.486-1.395-1.737-.146-.251-.015-.387.11-.512.113-.112.251-.293.376-.439.126-.146.167-.251.251-.418.084-.167.042-.314-.021-.439-.063-.126-.564-1.359-.774-1.861-.204-.489-.411-.423-.564-.431h-.481c-.167 0-.439.063-.669.314-.23.251-.878.858-.878 2.092s.899 2.427 1.025 2.594c.126.167 1.77 2.703 4.289 3.79.599.259 1.067.413 1.431.529.601.191 1.148.164 1.581.099.482-.072 1.484-.607 1.693-1.193.209-.586.209-1.088.146-1.193-.063-.105-.23-.167-.481-.293z" />
+            </svg>
+          </a>
+        );
+      })()}
       {showBookingModal && (
         <BookingModal 
           prefillData={prefillData}
