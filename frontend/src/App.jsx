@@ -407,8 +407,8 @@ export default function App() {
             <p style={{ fontSize: '0.85rem', color: '#D4B895', marginTop: '0.35rem', fontWeight: 500 }}>
               Consultant Psychologist &amp; Therapist &middot; Manjeri, Malappuram, Kerala
             </p>
-            <p style={{ fontSize: '0.8rem', color: '#8E7E74', marginTop: '0.25rem', maxWidth: '420px', lineHeight: '1.5' }}>
-              Specialised in CBT, mind wellness, anxiety, depression, and relationship counselling. In-person clinic exclusively in Manjeri &amp; online therapy available worldwide. Visit <strong style={{ color: '#EBDCCE' }}>www.shamnathetherapist.in</strong>.
+            <p style={{ fontSize: '0.8rem', color: '#8E7E74', marginTop: '0.25rem', maxWidth: '460px', lineHeight: '1.5' }}>
+              Specialised in CBT, mind wellness, anxiety, depression, and relationship counselling. Offline clinic at <a href="https://hellomindclinics.com/" target="_blank" rel="noopener noreferrer" style={{ color: '#EBDCCE', textDecoration: 'underline' }}>HelloMind Clinic, Manjeri</a> (Offline Booking: <a href="tel:+916235901902" style={{ color: '#D4B895' }}>+91 6235 901 902</a>) &amp; online therapy worldwide at <strong style={{ color: '#EBDCCE' }}>www.shamnathetherapist.in</strong>.
             </p>
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '0.5rem' }}>

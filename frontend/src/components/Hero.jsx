@@ -515,7 +515,7 @@ export default function Hero({ profile, onBookClick }) {
             <div className="editorial-faq-card scroll-reveal">
               <h3>Where is the clinic located &amp; is online therapy available?</h3>
               <p>
-                In-person (offline) psychological counselling is conducted exclusively at our clinic in <strong>Manjeri</strong>, Malappuram district, Kerala (there are no other offline clinic branches). For clients located anywhere else, secure and confidential <strong>online video therapy sessions</strong> are available worldwide across Kerala, India, and internationally via <strong>www.shamnathetherapist.in</strong>.
+                In-person (offline) psychological counselling is conducted exclusively at <strong>HelloMind Clinic, Manjeri</strong> (First Floor, Falcon Plaza Building, Rajiv Gandhi Bypass Road, Near Malabar Hospital, Thurakkal, Manjeri – 676121; no other offline branches). For offline booking, call or WhatsApp <a href="tel:+916235901902" style={{ color: 'var(--accent)', fontWeight: 600 }}>+91 6235 901 902</a>. Secure <strong>online video therapy sessions</strong> are available worldwide via <strong>www.shamnathetherapist.in</strong>.
               </p>
             </div>
 
@@ -573,10 +573,30 @@ export default function Hero({ profile, onBookClick }) {
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.2V10.9H6.46M7.83 6.45c-.9 0-1.63.73-1.63 1.63s.73 1.63 1.63 1.63c.9 0 1.63-.73 1.63-1.63s-.73-1.63-1.63-1.63z"/></svg>
                   <span>LinkedIn</span>
                 </a>
-                <a href={`https://maps.google.com/?q=${encodeURIComponent(profile.address || 'Manjeri, Malappuram, Kerala, India')}`} target="_blank" rel="noopener noreferrer" className="contact-quick-btn">
+                <a href="https://maps.google.com/?q=HelloMind+Clinic,Falcon+Plaza+Building,Rajiv+Gandhi+Bypass+Road,Thurakkal,Manjeri,Kerala+676121" target="_blank" rel="noopener noreferrer" className="contact-quick-btn">
                   <MapPin size={16} />
-                  <span>Location</span>
+                  <span>Manjeri Clinic</span>
                 </a>
+              </div>
+
+              {/* Offline Clinic Partner Card: HelloMind Manjeri */}
+              <div style={{ marginTop: '1.35rem', padding: '1rem 1.15rem', borderRadius: '12px', background: 'rgba(255, 255, 255, 0.72)', border: '1px solid rgba(176, 142, 115, 0.28)', display: 'flex', alignItems: 'center', gap: '1rem', flexWrap: 'wrap' }}>
+                <a href="https://hellomindclinics.com/" target="_blank" rel="noopener noreferrer" title="HelloMind Psychological Counselling Clinic, Manjeri" style={{ display: 'inline-flex', alignItems: 'center', flexShrink: 0, background: '#ffffff', padding: '0.4rem 0.65rem', borderRadius: '8px', border: '1px solid rgba(62, 39, 24, 0.08)' }}>
+                  <img src="/hellomind-logo.png" alt="HelloMind Clinic Manjeri Logo" style={{ height: '32px', width: 'auto', objectFit: 'contain', display: 'block' }} />
+                </a>
+                <div style={{ flex: 1, minWidth: '220px', fontSize: '0.84rem', lineHeight: 1.5, color: 'var(--text-secondary)' }}>
+                  <div style={{ fontWeight: 700, color: 'var(--text-primary)' }}>
+                    Offline Consultations at <a href="https://hellomindclinics.com/" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent)', textDecoration: 'underline' }}>HelloMind Clinic, Manjeri</a>
+                  </div>
+                  <div>First Floor, Falcon Plaza Building, Rajiv Gandhi Bypass Road, Near Malabar Hospital, Thurakkal, Manjeri &ndash; 676121</div>
+                  <div style={{ marginTop: '0.25rem', display: 'flex', flexWrap: 'wrap', gap: '0.75rem', alignItems: 'center' }}>
+                    <span><strong>Offline Booking:</strong> <a href="tel:+916235901902" style={{ color: 'var(--accent)', fontWeight: 700 }}>+91 6235 901 902</a></span>
+                    <span>&middot;</span>
+                    <span><a href="https://wa.me/916235901902" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent)', fontWeight: 600 }}>WhatsApp Clinic</a></span>
+                    <span>&middot;</span>
+                    <span>9:00 AM &ndash; 5:00 PM</span>
+                  </div>
+                </div>
               </div>
             </div>
 

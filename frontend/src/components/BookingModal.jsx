@@ -659,9 +659,16 @@ export default function BookingModal({ onClose, prefillData }) {
                   </p>
                 )}
                 {consultationMode === 'offline' && (
-                  <p style={{ fontSize: '0.78rem', color: 'var(--text-light)', marginTop: '0.5rem' }}>
-                    📍 <strong>Manjeri Clinic Only:</strong> In-person consultations are conducted strictly at our clinic in Manjeri. Please arrive 10 minutes early.
-                  </p>
+                  <div style={{ fontSize: '0.78rem', color: 'var(--text-light)', marginTop: '0.5rem', padding: '0.65rem 0.75rem', borderRadius: '8px', background: 'rgba(176,142,115,0.08)', border: '1px solid rgba(176,142,115,0.25)', lineHeight: 1.45 }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.3rem' }}>
+                      <img src="/hellomind-logo.png" alt="HelloMind Clinic" style={{ height: '20px', width: 'auto', objectFit: 'contain' }} />
+                      <strong style={{ color: 'var(--text-primary)' }}>HelloMind Clinic, Manjeri (Offline Only)</strong>
+                    </div>
+                    <div>📍 First Floor, Falcon Plaza Building, Rajiv Gandhi Bypass Road, Near Malabar Hospital, Thurakkal, Manjeri &ndash; 676121</div>
+                    <div style={{ marginTop: '0.25rem' }}>
+                      📞 Offline Booking Desk: <a href="tel:+916235901902" style={{ color: 'var(--accent)', fontWeight: 700 }}>+91 6235 901 902</a> (9:00 AM &ndash; 5:00 PM) &middot; Please arrive 10 minutes early.
+                    </div>
+                  </div>
                 )}
               </div>
 
