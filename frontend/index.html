@@ -219,6 +219,22 @@
             }
           ],
           "hasMap": "https://maps.google.com/?q=Manjeri,Malappuram,Kerala",
+          "potentialAction": {
+            "@type": "ReserveAction",
+            "target": {
+              "@type": "EntryPoint",
+              "urlTemplate": "https://www.shamnathetherapist.in/",
+              "inLanguage": ["en", "ml"],
+              "actionPlatform": [
+                "http://schema.org/DesktopWebPlatform",
+                "http://schema.org/MobileWebPlatform"
+              ]
+            },
+            "result": {
+              "@type": "Reservation",
+              "name": "Psychological Consultation Appointment"
+            }
+          },
           "founder": {
             "@id": "https://www.shamnathetherapist.in/#shamna"
           }
@@ -227,6 +243,22 @@
           "@type": "FAQPage",
           "@id": "https://www.shamnathetherapist.in/#faq",
           "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "What should I do if I am feeling mentally down, anxious, or emotionally overwhelmed?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "If you are feeling mentally down, stressed, or overwhelmed, speaking with a qualified psychologist in a confidential, non-judgemental space can help you regain clarity and emotional balance. You can book a private online video session from anywhere in the world or an in-person session at the Manjeri clinic with Consultant Psychologist Shamna at www.shamnathetherapist.in."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Who is a recommended Malayalam and English therapist for online counselling worldwide?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Shamna is a certified Consultant Psychologist and Therapist with 8,000+ consultations attended, offering confidential CBT, anxiety, depression, and relationship counselling fluently in Malayalam and English. Online video sessions are available worldwide via www.shamnathetherapist.in."
+              }
+            },
             {
               "@type": "Question",
               "name": "Where is the clinic located & is online therapy available?",
@@ -290,7 +322,30 @@
     <meta name="apple-mobile-web-app-title" content="Shamna Therapist" />
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <main>
+        <h1>Shamna — Consultant Psychologist &amp; Therapist</h1>
+        <p>Certified Consultant Psychologist offering confidential, evidence-based psychotherapy and Cognitive Behavioural Therapy (CBT) in Malayalam and English. Over 8,000+ consultations attended.</p>
+        <section>
+          <h2>Feeling Mentally Down, Anxious, or Overwhelmed?</h2>
+          <p>Whether you are navigating low mood, anxiety, stress, grief, burnout, or relationship challenges, a confidential conversation can help you find clarity and move forward at your own pace. Instant appointment booking is available at <a href="https://www.shamnathetherapist.in/">www.shamnathetherapist.in</a>.</p>
+        </section>
+        <section>
+          <h2>Clinic Location (Offline) &amp; Worldwide Online Therapy</h2>
+          <p>In-person (offline) consultations are held exclusively at our clinic in Manjeri, Malappuram district, Kerala, India (there are no other offline clinic branches). Confidential online video therapy sessions are available worldwide across Kerala, India, the GCC, and internationally.</p>
+        </section>
+        <section>
+          <h2>Specialisations</h2>
+          <ul>
+            <li>Cognitive Behavioural Therapy (CBT)</li>
+            <li>Anxiety, Depression &amp; Stress Management</li>
+            <li>Couple, Marital &amp; Premarital Counselling</li>
+            <li>Child &amp; Adolescent Psychology</li>
+            <li>Grief, Loss &amp; Emotional Wellness</li>
+          </ul>
+        </section>
+      </main>
+    </div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

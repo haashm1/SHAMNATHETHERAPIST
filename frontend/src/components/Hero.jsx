@@ -527,6 +527,13 @@ export default function Hero({ profile, onBookClick }) {
             </div>
 
             <div className="editorial-faq-card scroll-reveal">
+              <h3>Feeling mentally down, anxious, or overwhelmed?</h3>
+              <p>
+                You don&apos;t have to carry it alone. Speaking with a qualified psychologist in a safe, confidential space helps untangle heavy emotions, stress, low mood, and overthinking using evidence-based CBT and compassionate care.
+              </p>
+            </div>
+
+            <div className="editorial-faq-card scroll-reveal">
               <h3>How can I book an appointment with therapist Shamna?</h3>
               <p>
                 Booking is instant. Click <strong>&quot;Book a Consultation&quot;</strong> on this website to view real-time available slots, choose between an offline visit at the Manjeri clinic or a worldwide online video consultation, and receive your appointment confirmation immediately.
