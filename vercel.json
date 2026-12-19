@@ -36,6 +36,13 @@
       "dest": "backend/server.js"
     },
     {
+      "src": "/llms.txt",
+      "headers": {
+        "X-Robots-Tag": "noindex, follow"
+      },
+      "dest": "frontend/llms.txt"
+    },
+    {
       "src": "/(.*)",
       "dest": "frontend/$1"
     }
