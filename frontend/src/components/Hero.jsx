@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
-import { 
-  ArrowRight, 
+import {
+  ArrowRight,
   Calendar,
-  HeartHandshake, 
-  Mail, 
-  MapPin, 
-  Phone, 
-  Sparkles, 
+  HeartHandshake,
+  Mail,
+  MapPin,
+  Phone,
+  Sparkles,
   Users,
   Compass
 } from 'lucide-react';
@@ -89,8 +89,8 @@ function CountStatCard({ value, label, onClick, title }) {
   const display = useCountUp(value, ref);
 
   return (
-    <div 
-      ref={ref} 
+    <div
+      ref={ref}
       className="editorial-stat-card scroll-reveal"
       onClick={onClick}
       role="button"
@@ -166,7 +166,7 @@ export default function Hero({ profile, onBookClick }) {
     'Personal Growth and Resilience Building'
   ];
 
-  const specialties = profile.specialties 
+  const specialties = profile.specialties
     ? profile.specialties.split(',').map(s => s.trim()).filter(Boolean)
     : defaultSpecialties;
 
@@ -182,7 +182,7 @@ export default function Hero({ profile, onBookClick }) {
       {/* MAIN HERO SECTION */}
       <section ref={heroRef} className="editorial-hero">
         <div className="container editorial-hero-container">
-          
+
           {/* LEFT COLUMN: Editorial Typography & Actions */}
           <div className="editorial-hero-left scroll-reveal">
             <h1 className="editorial-hero-title">
@@ -191,8 +191,8 @@ export default function Hero({ profile, onBookClick }) {
 
             {/* CTAs */}
             <div className="editorial-actions-row">
-              <button 
-                onClick={onBookClick} 
+              <button
+                onClick={onBookClick}
                 className="editorial-btn-book-primary"
               >
                 <Calendar size={18} />
@@ -204,7 +204,7 @@ export default function Hero({ profile, onBookClick }) {
             <div className="editorial-contact-strip" aria-label="Contact channels">
               {profile.contact_email && (
                 <>
-                  <a 
+                  <a
                     href={`mailto:${profile.contact_email}`}
                     className="editorial-contact-link"
                     title={`Email: ${profile.contact_email}`}
@@ -218,7 +218,7 @@ export default function Hero({ profile, onBookClick }) {
 
               {profile.contact_phone && (
                 <>
-                  <a 
+                  <a
                     href={`tel:${profile.contact_phone}`}
                     className="editorial-contact-link"
                     title={`Call: ${profile.contact_phone}`}
@@ -231,39 +231,39 @@ export default function Hero({ profile, onBookClick }) {
               )}
 
               {/* WhatsApp */}
-              <a 
+              <a
                 href={whatsappUrl}
-                target="_blank" 
+                target="_blank"
                 rel="noopener noreferrer"
                 className="editorial-contact-link"
                 title={`Chat on WhatsApp: ${profile.contact_whatsapp || profile.contact_phone || 'Available'}`}
               >
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M12.012 2c-5.506 0-9.989 4.478-9.99 9.984a9.96 9.96 0 0 0 1.333 4.982L2 22l5.202-1.362a9.927 9.927 0 0 0 4.808 1.226h.003c5.502 0 9.99-4.479 9.991-9.986.002-2.67-1.037-5.18-2.93-7.071c-1.893-1.892-4.407-2.93-7.065-2.927zm3.176 13.916c-.288-.144-1.705-.84-1.968-.936c-.263-.096-.454-.144-.645.144c-.191.288-.741.936-.908 1.127c-.167.191-.334.215-.622.072a7.842 7.842 0 0 1-2.31-1.424a8.665 8.665 0 0 1-1.6-1.993c-.167-.288-.018-.444.126-.587c.129-.129.288-.335.431-.502c.144-.167.191-.288.288-.479c.096-.191.048-.36-.024-.503c-.072-.144-.645-1.554-.884-2.13c-.233-.564-.47-.487-.645-.496l-.551-.01c-.191 0-.502.072-.765.36c-.263.288-1.004.981-1.004 2.394s1.028 2.78 1.171 2.971c.144.191 2.022 3.088 4.9 4.331c.685.295 1.22.471 1.637.603c.688.219 1.314.188 1.808.115c.551-.082 1.705-.697 1.944-1.37c.24-.672.24-1.249.167-1.37c-.072-.121-.263-.193-.551-.337z"/>
+                  <path d="M12.012 2c-5.506 0-9.989 4.478-9.99 9.984a9.96 9.96 0 0 0 1.333 4.982L2 22l5.202-1.362a9.927 9.927 0 0 0 4.808 1.226h.003c5.502 0 9.99-4.479 9.991-9.986.002-2.67-1.037-5.18-2.93-7.071c-1.893-1.892-4.407-2.93-7.065-2.927zm3.176 13.916c-.288-.144-1.705-.84-1.968-.936c-.263-.096-.454-.144-.645.144c-.191.288-.741.936-.908 1.127c-.167.191-.334.215-.622.072a7.842 7.842 0 0 1-2.31-1.424a8.665 8.665 0 0 1-1.6-1.993c-.167-.288-.018-.444.126-.587c.129-.129.288-.335.431-.502c.144-.167.191-.288.288-.479c.096-.191.048-.36-.024-.503c-.072-.144-.645-1.554-.884-2.13c-.233-.564-.47-.487-.645-.496l-.551-.01c-.191 0-.502.072-.765.36c-.263.288-1.004.981-1.004 2.394s1.028 2.78 1.171 2.971c.144.191 2.022 3.088 4.9 4.331c.685.295 1.22.471 1.637.603c.688.219 1.314.188 1.808.115c.551-.082 1.705-.697 1.944-1.37c.24-.672.24-1.249.167-1.37c-.072-.121-.263-.193-.551-.337z" />
                 </svg>
                 <span>WhatsApp</span>
               </a>
               <span className="editorial-contact-divider" aria-hidden="true">|</span>
 
               {/* LinkedIn */}
-              <a 
+              <a
                 href={linkedinUrl}
-                target="_blank" 
+                target="_blank"
                 rel="noopener noreferrer"
                 className="editorial-contact-link"
                 title="LinkedIn Profile"
               >
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.2V10.9H6.46M7.83 6.45c-.9 0-1.63.73-1.63 1.63s.73 1.63 1.63 1.63c.9 0 1.63-.73 1.63-1.63s-.73-1.63-1.63-1.63z"/>
+                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.2V10.9H6.46M7.83 6.45c-.9 0-1.63.73-1.63 1.63s.73 1.63 1.63 1.63c.9 0 1.63-.73 1.63-1.63s-.73-1.63-1.63-1.63z" />
                 </svg>
                 <span>LinkedIn</span>
               </a>
               <span className="editorial-contact-divider" aria-hidden="true">|</span>
 
               {/* Location */}
-              <a 
+              <a
                 href="https://www.google.com/maps/place/HelloMind+Psychological+Counselling+Centre/@11.1223783,76.1096491,19z/data=!4m6!3m5!1s0x3ba637f60af48ecb:0x898181d65bc19167!8m2!3d11.1225195!4d76.1100136!16s%2Fg%2F11zd3xr_qx!18m1!1e1?entry=ttu"
-                target="_blank" 
+                target="_blank"
                 rel="noopener noreferrer"
                 className="editorial-contact-link"
                 title="Offline Clinic: HelloMind Psychological Counselling Centre, Thurakkal, Manjeri"
@@ -280,14 +280,14 @@ export default function Hero({ profile, onBookClick }) {
               {/* Concentric Golden/Warm Arc Rings */}
               <div className="editorial-halo-ring ring-outer" />
               <div className="editorial-halo-ring ring-inner" />
-              
+
               {/* Soft warm circular backdrop disk */}
               <div className="editorial-halo-disk" />
 
               {/* Therapist Cutout Image (Transparent background) */}
-              <img 
-                src="/therapist-hero-cutout.png" 
-                alt={`Portrait of ${profile.name || 'Shamna'}`} 
+              <img
+                src="/therapist-hero-cutout.png"
+                alt={`Portrait of ${profile.name || 'Shamna'}`}
                 className="editorial-portrait-cutout"
               />
             </div>
@@ -299,22 +299,22 @@ export default function Hero({ profile, onBookClick }) {
         <div className="editorial-wave-section">
           {/* Dual-tone curved wave svg divider */}
           <div className="editorial-wave-svg-container">
-            <svg 
-              className="editorial-wave-svg" 
-              viewBox="0 0 1440 140" 
-              preserveAspectRatio="none" 
-              fill="none" 
+            <svg
+              className="editorial-wave-svg"
+              viewBox="0 0 1440 140"
+              preserveAspectRatio="none"
+              fill="none"
               xmlns="http://www.w3.org/2000/svg"
             >
               {/* Secondary softer wave in background for layered depth */}
-              <path 
-                d="M0,45 C240,65 520,35 820,20 C1080,8 1260,35 1440,28 L1440,140 L0,140 Z" 
-                fill="rgba(72, 45, 28, 0.45)" 
+              <path
+                d="M0,45 C240,65 520,35 820,20 C1080,8 1260,35 1440,28 L1440,140 L0,140 Z"
+                fill="rgba(72, 45, 28, 0.45)"
               />
               {/* Foreground rich chocolate wave */}
-              <path 
-                d="M0,52 C280,72 580,42 860,24 C1100,10 1280,38 1440,32 L1440,140 L0,140 Z" 
-                fill="#3E2718" 
+              <path
+                d="M0,52 C280,72 580,42 860,24 C1100,10 1280,38 1440,32 L1440,140 L0,140 Z"
+                fill="#3E2718"
               />
             </svg>
           </div>
@@ -323,7 +323,7 @@ export default function Hero({ profile, onBookClick }) {
           <div className="editorial-stats-bar">
             <div className="container editorial-stats-flex">
               {/* Stat 1: Consultations */}
-              <CountStatCard 
+              <CountStatCard
                 value={totalConsultations}
                 label="CONSULTATIONS ATTENDED"
                 onClick={onBookClick}
@@ -333,7 +333,7 @@ export default function Hero({ profile, onBookClick }) {
               <div className="editorial-stat-separator" aria-hidden="true" />
 
               {/* Stat 2: Care journeys */}
-              <CountStatCard 
+              <CountStatCard
                 value={casesResolved}
                 label="CARE JOURNEYS SUPPORTED"
                 onClick={() => scrollTo('approach')}
@@ -353,7 +353,7 @@ export default function Hero({ profile, onBookClick }) {
             <p className="editorial-section-label">ABOUT YOUR THERAPIST</p>
             <h2 className="editorial-about-name">{profile.name}</h2>
             <p className="editorial-about-title">{profile.title || 'Psychologist'}</p>
-            
+
             {profile.bio && (
               <p className="editorial-about-bio">{profile.bio}</p>
             )}
@@ -377,8 +377,8 @@ export default function Hero({ profile, onBookClick }) {
             {/* First track */}
             <div className="marquee-track">
               {[...specialties, ...specialties].map((spec, idx) => (
-                <div 
-                  key={`track1-${idx}`} 
+                <div
+                  key={`track1-${idx}`}
                   className="marquee-item"
                   role="button"
                   tabIndex={0}
@@ -393,8 +393,8 @@ export default function Hero({ profile, onBookClick }) {
             {/* Second clone track for flawless seamless loop */}
             <div className="marquee-track" aria-hidden="true">
               {[...specialties, ...specialties].map((spec, idx) => (
-                <div 
-                  key={`track2-${idx}`} 
+                <div
+                  key={`track2-${idx}`}
                   className="marquee-item"
                   role="button"
                   tabIndex={0}
@@ -436,8 +436,8 @@ export default function Hero({ profile, onBookClick }) {
                 desc: 'Build a steadier, compassionate relationship with yourself, progressing at a pace that feels genuinely right.'
               }
             ].map((step, idx) => (
-              <div 
-                key={step.num} 
+              <div
+                key={step.num}
                 className={`editorial-approach-card scroll-reveal stagger-delay-${idx + 1}`}
               >
                 <span className="card-num">{step.num}</span>
@@ -480,8 +480,8 @@ export default function Hero({ profile, onBookClick }) {
                 desc: 'Somatic grounding tools, nervous system regulation, and mindfulness-based stress reduction.'
               }
             ].map((service, idx) => (
-              <div 
-                key={idx} 
+              <div
+                key={idx}
                 className={`service-card scroll-reveal stagger-delay-${idx + 1}`}
               >
                 <div className="service-icon">{service.icon}</div>
@@ -506,16 +506,16 @@ export default function Hero({ profile, onBookClick }) {
 
           <div className="editorial-faq-grid">
             <div className="editorial-faq-card scroll-reveal">
-              <h3>Who is Consultant Psychologist Shamna?</h3>
+              <h3>Why is Shamna considered one of the best psychologists in Manjeri &amp; Malappuram?</h3>
               <p>
-                Shamna is a certified consultant psychologist and therapist with 8,000+ consultations attended, trusted by clients across <strong>Manjeri, Malappuram, Kozhikode</strong>, and worldwide. Specialising in Cognitive Behavioural Therapy (CBT), anxiety, depression, child guidance, and relationship dynamics, she provides confidential care in both <strong>Malayalam and English</strong>.
+                With 8,000+ consultations attended, Shamna is a trusted Consultant Psychologist &amp; Therapist sought by clients looking for the <strong>best psychologist in Manjeri and Malappuram</strong>, as well as from <strong>Kozhikode</strong> and worldwide. Specialising in Cognitive Behavioural Therapy (CBT), anxiety, OCD, depression, child guidance, and relationship counselling, she offers compassionate care in both <strong>Malayalam and English</strong>.
               </p>
             </div>
 
             <div className="editorial-faq-card scroll-reveal">
-              <h3>Where is the clinic located &amp; is online therapy available?</h3>
+              <h3>Where is the clinic located &amp; is the best online therapy available worldwide?</h3>
               <p>
-                In-person (offline) psychological counselling is conducted exclusively at <strong>HelloMind Clinic, Manjeri</strong> (First Floor, Falcon Plaza Building, Rajiv Gandhi Bypass Road, Near Malabar Hospital, Thurakkal, Manjeri – 676121), easily reachable from Malappuram and Kozhikode. For offline booking, call or WhatsApp <a href="tel:+916235901902" style={{ color: 'var(--accent)', fontWeight: 600 }}>+91 6235 901 902</a>. Confidential <strong>online video therapy</strong> is available all over the world via <strong>www.shamnathetherapist.in</strong>.
+                In-person (offline) psychological counselling is conducted exclusively at <strong>HelloMind Psychological Counselling Clinic, Manjeri</strong> (First Floor, Falcon Plaza Building, Rajiv Gandhi Bypass Road, Near Malabar Hospital, Thurakkal, Manjeri – 676121)—one of the best counselling clinics in Manjeri &amp; Malappuram, also accessible from Kozhikode. For offline booking, call or WhatsApp <a href="tel:+916235901902" style={{ color: 'var(--accent)', fontWeight: 600 }}>+91 6235 901 902</a>. Confidential <strong>online video consultations</strong> are available all over the world via <strong>www.shamnathetherapist.in</strong>.
               </p>
             </div>
 
@@ -553,7 +553,7 @@ export default function Hero({ profile, onBookClick }) {
               <p>
                 Whether you have questions about the therapeutic process or are ready to schedule your first consultation, reach out anytime.
               </p>
-              
+
               <div className="contact-quick-links">
                 {profile.contact_email && (
                   <a href={`mailto:${profile.contact_email}`} className="contact-quick-btn">
@@ -566,11 +566,11 @@ export default function Hero({ profile, onBookClick }) {
                   </a>
                 )}
                 <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="contact-quick-btn">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.012 2c-5.506 0-9.989 4.478-9.99 9.984a9.96 9.96 0 0 0 1.333 4.982L2 22l5.202-1.362a9.927 9.927 0 0 0 4.808 1.226h.003c5.502 0 9.99-4.479 9.991-9.986.002-2.67-1.037-5.18-2.93-7.071c-1.893-1.892-4.407-2.93-7.065-2.927zm3.176 13.916c-.288-.144-1.705-.84-1.968-.936c-.263-.096-.454-.144-.645.144c-.191.288-.741.936-.908 1.127c-.167.191-.334.215-.622.072a7.842 7.842 0 0 1-2.31-1.424a8.665 8.665 0 0 1-1.6-1.993c-.167-.288-.018-.444.126-.587c.129-.129.288-.335.431-.502c.144-.167.191-.288.288-.479c.096-.191.048-.36-.024-.503c-.072-.144-.645-1.554-.884-2.13c-.233-.564-.47-.487-.645-.496l-.551-.01c-.191 0-.502.072-.765.36c-.263.288-1.004.981-1.004 2.394s1.028 2.78 1.171 2.971c.144.191 2.022 3.088 4.9 4.331c.685.295 1.22.471 1.637.603c.688.219 1.314.188 1.808.115c.551-.082 1.705-.697 1.944-1.37c.24-.672.24-1.249.167-1.37c-.072-.121-.263-.193-.551-.337z"/></svg>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.012 2c-5.506 0-9.989 4.478-9.99 9.984a9.96 9.96 0 0 0 1.333 4.982L2 22l5.202-1.362a9.927 9.927 0 0 0 4.808 1.226h.003c5.502 0 9.99-4.479 9.991-9.986.002-2.67-1.037-5.18-2.93-7.071c-1.893-1.892-4.407-2.93-7.065-2.927zm3.176 13.916c-.288-.144-1.705-.84-1.968-.936c-.263-.096-.454-.144-.645.144c-.191.288-.741.936-.908 1.127c-.167.191-.334.215-.622.072a7.842 7.842 0 0 1-2.31-1.424a8.665 8.665 0 0 1-1.6-1.993c-.167-.288-.018-.444.126-.587c.129-.129.288-.335.431-.502c.144-.167.191-.288.288-.479c.096-.191.048-.36-.024-.503c-.072-.144-.645-1.554-.884-2.13c-.233-.564-.47-.487-.645-.496l-.551-.01c-.191 0-.502.072-.765.36c-.263.288-1.004.981-1.004 2.394s1.028 2.78 1.171 2.971c.144.191 2.022 3.088 4.9 4.331c.685.295 1.22.471 1.637.603c.688.219 1.314.188 1.808.115c.551-.082 1.705-.697 1.944-1.37c.24-.672.24-1.249.167-1.37c-.072-.121-.263-.193-.551-.337z" /></svg>
                   <span>WhatsApp</span>
                 </a>
                 <a href={linkedinUrl} target="_blank" rel="noopener noreferrer" className="contact-quick-btn">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.2V10.9H6.46M7.83 6.45c-.9 0-1.63.73-1.63 1.63s.73 1.63 1.63 1.63c.9 0 1.63-.73 1.63-1.63s-.73-1.63-1.63-1.63z"/></svg>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.2V10.9H6.46M7.83 6.45c-.9 0-1.63.73-1.63 1.63s.73 1.63 1.63 1.63c.9 0 1.63-.73 1.63-1.63s-.73-1.63-1.63-1.63z" /></svg>
                   <span>LinkedIn</span>
                 </a>
                 <a href="https://www.google.com/maps/place/HelloMind+Psychological+Counselling+Centre/@11.1223783,76.1096491,19z/data=!4m6!3m5!1s0x3ba637f60af48ecb:0x898181d65bc19167!8m2!3d11.1225195!4d76.1100136!16s%2Fg%2F11zd3xr_qx!18m1!1e1?entry=ttu" target="_blank" rel="noopener noreferrer" className="contact-quick-btn">
