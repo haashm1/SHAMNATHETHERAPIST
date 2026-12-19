@@ -476,23 +476,23 @@ export default function Hero({ profile, onBookClick }) {
             {[
               {
                 icon: <HeartHandshake size={24} />,
-                title: 'Individual Counselling',
-                desc: 'One-on-one compassionate sessions to address life transitions, emotional overwhelm, and self-worth.'
+                title: 'Individual, Depression & Grief Counselling',
+                desc: 'Private 50-minute one-on-one sessions in Malayalam or English for depression, low mood, grief, life transitions, and self-esteem.'
               },
               {
                 icon: <Sparkles size={24} />,
-                title: 'Cognitive Behavioural Therapy (CBT)',
-                desc: 'Structured, evidence-backed techniques to rewire negative automatic thoughts and anxiety triggers.'
+                title: 'CBT for Anxiety, OCD & Overthinking',
+                desc: 'Structured, evidence-based Cognitive Behavioural Therapy (CBT) to manage anxiety, panic attacks, OCD, and negative thought patterns.'
               },
               {
                 icon: <Users size={24} />,
-                title: 'Relationship & Family Dynamics',
-                desc: 'Healthy communication patterns, emotional boundary setting, and deeper interpersonal bonds.'
+                title: 'Couple, Marital & Child Psychology',
+                desc: 'Premarital and marital counselling, family communication support, and child & adolescent behavioral guidance.'
               },
               {
                 icon: <Compass size={24} />,
-                title: 'Mindfulness & Stress Management',
-                desc: 'Somatic grounding tools, nervous system regulation, and mindfulness-based stress reduction.'
+                title: 'Stress, Burnout & Worldwide Online Therapy',
+                desc: 'Mindfulness-based stress reduction and nervous system regulation—available offline in Manjeri or online worldwide.'
               }
             ].map((service, idx) => (
               <div
