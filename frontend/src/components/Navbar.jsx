@@ -6,22 +6,60 @@ export default function Navbar({ currentView, onViewChange, psychologistName, on
   const [menuOpen, setMenuOpen] = useState(false);
   const [showMobileBook, setShowMobileBook] = useState(false);
 
-  // Show sticky book button on mobile after scrolling past hero
+  // Show sticky book button on mobile & update active nav underline on scroll
   useEffect(() => {
+    const sections = [
+      { id: 'about', key: 'about' },
+      { id: 'specialisations', key: 'specialisations' },
+      { id: 'approach', key: 'approach' },
+      { id: 'services', key: 'services' },
+      { id: 'contact', key: 'contact' },
+      { id: 'faq', key: 'faq' }
+    ];
+
     const handleScroll = () => {
       if (window.innerWidth <= 768) {
         setShowMobileBook(window.scrollY > 200);
       } else {
         setShowMobileBook(false);
       }
+
+      if (currentView !== 'client') return;
+
+      const scrollY = window.scrollY;
+      if (scrollY < 160) {
+        setActiveLink('home');
+        return;
+      }
+
+      // If near the bottom of the page, highlight the last visible section
+      if (window.innerHeight + scrollY >= document.documentElement.scrollHeight - 60) {
+        setActiveLink('faq');
+        return;
+      }
+
+      const triggerOffset = 140;
+      let currentKey = 'home';
+      for (const sec of sections) {
+        const el = document.getElementById(sec.id);
+        if (el) {
+          const top = el.getBoundingClientRect().top;
+          if (top <= triggerOffset) {
+            currentKey = sec.key;
+          }
+        }
+      }
+      setActiveLink(currentKey);
     };
+
+    handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     window.addEventListener('resize', handleScroll, { passive: true });
     return () => {
       window.removeEventListener('scroll', handleScroll);
       window.removeEventListener('resize', handleScroll);
     };
-  }, []);
+  }, [currentView]);
 
   const navLinks = [
     { id: 'top',              key: 'home',             label: 'Home' },
