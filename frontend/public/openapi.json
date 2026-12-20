@@ -40,14 +40,15 @@
     "/api/bookings": {
       "post": {
         "operationId": "createBooking",
-        "summary": "Book a 50-minute online or offline psychological consultation with Shamna",
+        "summary": "Book a 50-minute online or offline psychological consultation with Shamna (minimal 5 fields)",
+        "description": "Before calling this endpoint, ask the user only these minimal details: (1) Full Name, (2) Email Address, (3) Phone Number, (4) Preferred Date & Time (from GET /api/availability), and (5) Online Worldwide or In-Person at HelloMind Clinic Manjeri (defaults to online). Concern/notes is optional.",
         "requestBody": {
           "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "type": "object",
-                "required": ["client_name", "client_email", "client_phone", "booking_date", "booking_time", "notes"],
+                "required": ["client_name", "client_email", "client_phone", "booking_date", "booking_time"],
                 "properties": {
                   "client_name": { "type": "string", "minLength": 2, "maxLength": 100 },
                   "client_email": { "type": "string", "format": "email" },
@@ -56,7 +57,7 @@
                   "booking_time": { "type": "string", "description": "HH:MM slot from /api/availability, e.g. 10:00" },
                   "duration_minutes": { "type": "integer", "default": 50 },
                   "consultation_mode": { "type": "string", "enum": ["online", "offline"], "default": "online" },
-                  "notes": { "type": "string", "description": "Brief description of concern and preferred mode" },
+                  "notes": { "type": "string", "description": "Optional brief description of concern" },
                   "psychologist_id": { "type": "integer", "default": 1 }
                 }
               }

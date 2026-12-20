@@ -343,9 +343,9 @@ app.post('/api/bookings', bookingLimiter, async (req, res) => {
     }
   }
 
-  // Input validation
-  if (!client_name || !client_email || !client_phone || !booking_date || !booking_time || !notes) {
-    return res.status(400).json({ error: 'Missing required booking fields. Please provide all details, including notes.' });
+  // Input validation (minimal required fields for fast human & AI/voice booking)
+  if (!client_name || !client_email || !client_phone || !booking_date || !booking_time) {
+    return res.status(400).json({ error: 'Missing required booking fields: client_name, client_email, client_phone, booking_date, and booking_time are required.' });
   }
   const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   if (!EMAIL_RE.test(client_email)) {
@@ -377,6 +377,11 @@ app.post('/api/bookings', bookingLimiter, async (req, res) => {
 
     // Meet link starts as null or whatever is explicitly provided (no auto-generation)
     const activeMeetLink = meet_link || null;
+    const modePrefix = req.body.consultation_mode === 'offline' ? 'In-Person / Offline Visit' : 'Online / Video Session';
+    const trimmedNotes = typeof notes === 'string' ? notes.trim() : '';
+    const finalNotes = trimmedNotes
+      ? (trimmedNotes.startsWith('[') ? trimmedNotes : `[${modePrefix}] ${trimmedNotes}`)
+      : `[${modePrefix}] General consultation`;
 
     // No conflict, proceed to insert
     const newBooking = await createBooking({
@@ -386,7 +391,7 @@ app.post('/api/bookings', bookingLimiter, async (req, res) => {
       booking_date,
       booking_time,
       duration_minutes,
-      notes,
+      notes: finalNotes,
       meet_link: activeMeetLink,
       psychologist_id: activePsyId,
       status: 'booked'
