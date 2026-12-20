@@ -44,7 +44,16 @@ export default function App() {
     try {
       const query = new URLSearchParams(window.location.search);
       const mode = query.get('mode');
-      return mode === 'online' || mode === 'offline' ? { consultation_mode: mode } : null;
+      const data = {
+        client_name: query.get('name') || '',
+        client_email: query.get('email') || '',
+        client_phone: query.get('phone') || '',
+        booking_date: query.get('date') || '',
+        booking_time: query.get('time') || '',
+        notes: query.get('notes') || '',
+        consultation_mode: mode === 'online' || mode === 'offline' ? mode : undefined
+      };
+      return Object.values(data).some(Boolean) ? data : null;
     } catch {
       return null;
     }

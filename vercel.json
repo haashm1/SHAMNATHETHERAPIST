@@ -43,6 +43,20 @@
       "dest": "frontend/llms.txt"
     },
     {
+      "src": "/openapi.json",
+      "headers": {
+        "X-Robots-Tag": "noindex, follow"
+      },
+      "dest": "frontend/openapi.json"
+    },
+    {
+      "src": "/.well-known/ai-plugin.json",
+      "headers": {
+        "X-Robots-Tag": "noindex, follow"
+      },
+      "dest": "frontend/.well-known/ai-plugin.json"
+    },
+    {
       "src": "/(.*)",
       "dest": "frontend/$1"
     }

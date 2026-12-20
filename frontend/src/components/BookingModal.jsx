@@ -26,14 +26,17 @@ export default function BookingModal({ onClose, prefillData }) {
   const [clientEmail, setClientEmail] = useState(prefillData?.client_email || '');
   const [clientPhone, setClientPhone] = useState(prefillData?.client_phone || '');
   const [bookingDate, setBookingDate] = useState(() => {
+    if (prefillData?.booking_date && /^\d{4}-\d{2}-\d{2}$/.test(prefillData.booking_date)) {
+      return prefillData.booking_date;
+    }
     const now = new Date();
     if (now.getHours() >= 16) {
       now.setDate(now.getDate() + 1);
     }
     return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
   });
-  const [bookingTime, setBookingTime] = useState('');
-  const [notes, setNotes] = useState('');
+  const [bookingTime, setBookingTime] = useState(prefillData?.booking_time || '');
+  const [notes, setNotes] = useState(prefillData?.notes || '');
   const [consultationMode, setConsultationMode] = useState(
     prefillData?.consultation_mode === 'offline' ? 'offline' : 'online'
   ); // 'online' | 'offline'
@@ -575,6 +578,7 @@ export default function BookingModal({ onClose, prefillData }) {
                 <input 
                   type="text" 
                   id="client-name" 
+                  name="client_name"
                   className="form-control"
                   placeholder="Your Name" 
                   value={clientName}
@@ -589,6 +593,7 @@ export default function BookingModal({ onClose, prefillData }) {
                   <input 
                     type="email" 
                     id="client-email" 
+                    name="client_email"
                     className="form-control"
                     placeholder="Your Email" 
                     value={clientEmail}
@@ -601,6 +606,7 @@ export default function BookingModal({ onClose, prefillData }) {
                   <input 
                     type="tel" 
                     id="client-phone" 
+                    name="client_phone"
                     className="form-control"
                     placeholder="9876543210" 
                     value={clientPhone}
@@ -703,7 +709,20 @@ export default function BookingModal({ onClose, prefillData }) {
               </div>
 
               <div className="form-group">
-                <label style={{ fontWeight: 600, marginBottom: '0.5rem', display: 'block' }}>Select Session Date</label>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.75rem', marginBottom: '0.5rem', flexWrap: 'wrap' }}>
+                  <label htmlFor="booking-date" style={{ fontWeight: 600, margin: 0 }}>Select Session Date</label>
+                  <input
+                    type="date"
+                    id="booking-date"
+                    name="booking_date"
+                    aria-label="Session Date (YYYY-MM-DD)"
+                    className="form-control"
+                    value={bookingDate}
+                    min={new Date().toISOString().split('T')[0]}
+                    onChange={(e) => setBookingDate(e.target.value)}
+                    style={{ width: 'auto', padding: '0.3rem 0.6rem', fontSize: '0.82rem' }}
+                  />
+                </div>
                 {renderCalendar()}
               </div>
 
@@ -748,6 +767,7 @@ export default function BookingModal({ onClose, prefillData }) {
                 <label htmlFor="booking-notes">Briefly describe what you'd like to address</label>
                 <textarea 
                   id="booking-notes" 
+                  name="notes"
                   className="form-control"
                   rows="3"
                   placeholder="Stress management, anxiety support, family dynamics..." 
@@ -759,6 +779,7 @@ export default function BookingModal({ onClose, prefillData }) {
 
               <button 
                 type="submit" 
+                id="confirm-appointment-btn"
                 className="btn btn-accent" 
                 style={{ width: '100%', marginTop: '1rem' }}
                 disabled={loading}

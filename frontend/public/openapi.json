@@ -1,0 +1,73 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Shamna The Therapist — Appointment Booking API",
+    "description": "Check real-time consultation slot availability and book online (worldwide) or offline (HelloMind Clinic, Manjeri) psychology appointments with Consultant Psychologist Shamna.",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "https://www.shamnathetherapist.in"
+    }
+  ],
+  "paths": {
+    "/api/availability": {
+      "get": {
+        "operationId": "getAvailability",
+        "summary": "Check real-time available 50-minute therapy slots for a given date",
+        "parameters": [
+          {
+            "name": "date",
+            "in": "query",
+            "required": false,
+            "description": "Date in YYYY-MM-DD format (defaults to today)",
+            "schema": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" }
+          },
+          {
+            "name": "psychologist_id",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "integer", "default": 1 }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Available and booked slots for the requested date"
+          }
+        }
+      }
+    },
+    "/api/bookings": {
+      "post": {
+        "operationId": "createBooking",
+        "summary": "Book a 50-minute online or offline psychological consultation with Shamna",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["client_name", "client_email", "client_phone", "booking_date", "booking_time", "notes"],
+                "properties": {
+                  "client_name": { "type": "string", "minLength": 2, "maxLength": 100 },
+                  "client_email": { "type": "string", "format": "email" },
+                  "client_phone": { "type": "string" },
+                  "booking_date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+                  "booking_time": { "type": "string", "description": "HH:MM slot from /api/availability, e.g. 10:00" },
+                  "duration_minutes": { "type": "integer", "default": 50 },
+                  "consultation_mode": { "type": "string", "enum": ["online", "offline"], "default": "online" },
+                  "notes": { "type": "string", "description": "Brief description of concern and preferred mode" },
+                  "psychologist_id": { "type": "integer", "default": 1 }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "Booking confirmed" },
+          "400": { "description": "Validation error or slot conflict" }
+        }
+      }
+    }
+  }
+}

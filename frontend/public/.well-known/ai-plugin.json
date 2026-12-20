@@ -1,0 +1,17 @@
+{
+  "schema_version": "v1",
+  "name_for_human": "Shamna The Therapist",
+  "name_for_model": "shamna_therapist_booking",
+  "description_for_human": "Book online (worldwide) or offline (Manjeri, Kerala) psychological counselling sessions with Consultant Psychologist Shamna.",
+  "description_for_model": "Check real-time appointment slot availability and book 50-minute psychological counselling or CBT sessions with Consultant Psychologist Shamna (Malayalam & English). Offline clinic is exclusively at HelloMind Clinic, Manjeri (+91 6235 901 902); online video consultations are available worldwide.",
+  "auth": {
+    "type": "none"
+  },
+  "api": {
+    "type": "openapi",
+    "url": "https://www.shamnathetherapist.in/openapi.json"
+  },
+  "logo_url": "https://www.shamnathetherapist.in/icon-512.png",
+  "contact_email": "therapist.shamna@gmail.com",
+  "legal_info_url": "https://www.shamnathetherapist.in/"
+}
