@@ -745,7 +745,24 @@ export default function BookingModal({ onClose, prefillData }) {
                     </div>
                   ) : (
                     <>
-                      <label>Available Slots (50 mins session)</label>
+                      <label>Available Slots (50 mins session &middot; IST)</label>
+                      {(() => {
+                        const userTz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+                        if (!userTz || userTz === 'Asia/Kolkata' || userTz === 'Asia/Calcutta') return null;
+                        let sampleLocal = '';
+                        try {
+                          const [h, m] = (bookingTime || therapistSlots[0] || '10:00').split(':').map(Number);
+                          const istUtc = new Date(Date.UTC(2026, 0, 1, h, m) - 330 * 60000);
+                          sampleLocal = istUtc.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', timeZone: userTz });
+                        } catch {
+                          sampleLocal = '';
+                        }
+                        return (
+                          <p style={{ fontSize: '0.78rem', color: 'var(--accent)', margin: '0.2rem 0 0.5rem 0', fontWeight: 500 }}>
+                            🌍 Booking from <strong>{userTz.replace(/_/g, ' ')}</strong>? Times shown are India Standard Time (IST){sampleLocal ? ` — e.g. ${bookingTime || therapistSlots[0] || '10:00'} IST is ${sampleLocal} your local time` : ''}.
+                          </p>
+                        );
+                      })()}
                       <div className="slots-container">
                         {therapistSlots.map((slot) => {
                           const isBooked = disabledSlots.includes(slot);

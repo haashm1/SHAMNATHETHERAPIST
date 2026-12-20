@@ -675,6 +675,13 @@ export default function Hero({ profile, onBookClick }) {
                     </p>
                   </div>
 
+                  <div className="editorial-faq-card">
+                    <h3>Is a lady psychologist available for women&apos;s counselling &amp; global Malayalees?</h3>
+                    <p>
+                      Yes. As a female Consultant Psychologist, Shamna provides a warm, strictly confidential space for women—supporting postpartum emotional health, family and marital stress, career burnout, and anxiety in <strong>Malayalam and English</strong>, both offline in Manjeri and online for Malayalees worldwide.
+                    </p>
+                  </div>
+
                   <div className="editorial-faq-card" lang="ml">
                     <h3>മഞ്ചേരിയിലും മലപ്പുറത്തും ഓൺലൈൻ കൗൺസിലിംഗ് ലഭ്യമാണോ?</h3>
                     <p>
