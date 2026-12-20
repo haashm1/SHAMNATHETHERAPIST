@@ -558,6 +558,16 @@ export default function BookingModal({ onClose, prefillData }) {
                   Book Next Session (Keep Info)
                 </button>
 
+                <a
+                  href={`https://wa.me/?text=${encodeURIComponent('If you or someone you care about is looking for a trusted psychologist in Manjeri or confidential online therapy in Malayalam & English, check out Consultant Psychologist Shamna: https://www.shamnathetherapist.in/?book=true')}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-secondary"
+                  style={{ width: '100%', display: 'inline-flex', gap: '0.5rem', justifyContent: 'center', textDecoration: 'none' }}
+                >
+                  Share with Someone Who Needs Support
+                </a>
+
                 <button onClick={onClose} className="btn btn-secondary" style={{ width: '100%' }}>
                   Close Window
                 </button>

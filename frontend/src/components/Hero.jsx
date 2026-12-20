@@ -674,6 +674,13 @@ export default function Hero({ profile, onBookClick }) {
                       Booking is instant. Click <strong>&quot;Book a Consultation&quot;</strong> on this website to choose an online video session (or message via <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent)', fontWeight: 600 }}>WhatsApp</a>) or an offline visit at HelloMind Clinic, Manjeri (<a href="tel:+916235901902" style={{ color: 'var(--accent)', fontWeight: 600 }}>+91 6235 901 902</a>).
                     </p>
                   </div>
+
+                  <div className="editorial-faq-card" lang="ml">
+                    <h3>മഞ്ചേരിയിലും മലപ്പുറത്തും ഓൺലൈൻ കൗൺസിലിംഗ് ലഭ്യമാണോ?</h3>
+                    <p>
+                      അതെ. കൺസൾട്ടന്റ് സൈക്കോളജിസ്റ്റ് ഷംനയുടെ നേരിട്ടുള്ള കൗൺസിലിംഗ് മഞ്ചേരി <strong>HelloMind ക്ലിനിക്കിൽ</strong> (+91 6235 901 902) ലഭ്യമാണ്. ലോകത്തെവിടെ നിന്നും മലയാളത്തിലും ഇംഗ്ലീഷിലും <strong>ഓൺലൈൻ വീഡിയോ കൗൺസിലിംഗ്</strong> www.shamnathetherapist.in വഴി ബുക്ക് ചെയ്യാം.
+                    </p>
+                  </div>
                 </div>
               </div>
             </div>
