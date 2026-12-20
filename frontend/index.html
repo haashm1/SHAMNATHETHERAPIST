@@ -144,6 +144,23 @@
           "image": "https://www.shamnathetherapist.in/therapist-hero.jpg",
           "email": "therapist.shamna@gmail.com",
           "telephone": "+916235901902",
+          "contactPoint": [
+            {
+              "@type": "ContactPoint",
+              "contactType": "Offline Clinic Booking (HelloMind Manjeri)",
+              "telephone": "+91-6235-901-902",
+              "availableLanguage": ["Malayalam", "English"],
+              "areaServed": "IN"
+            },
+            {
+              "@type": "ContactPoint",
+              "contactType": "Online Video Therapy & WhatsApp Booking",
+              "telephone": "+91-95676-22844",
+              "url": "https://www.shamnathetherapist.in/?book=true",
+              "availableLanguage": ["Malayalam", "English"],
+              "areaServed": "Worldwide"
+            }
+          ],
           "priceRange": "₹₹",
           "currenciesAccepted": "INR",
           "paymentAccepted": "Cash, UPI, Google Pay, Bank Transfer",
@@ -336,6 +353,16 @@
           "isPartOf": { "@id": "https://www.shamnathetherapist.in/#website" },
           "about": { "@id": "https://www.shamnathetherapist.in/#business" },
           "mainEntity": { "@id": "https://www.shamnathetherapist.in/#shamna" },
+          "speakable": {
+            "@type": "SpeakableSpecification",
+            "cssSelector": [
+              "#voice-summary",
+              ".editorial-about-bio",
+              ".faq-accordion-heading",
+              ".editorial-faq-card h3",
+              ".editorial-faq-card p"
+            ]
+          },
           "inLanguage": ["en-IN", "ml-IN"]
         },
         {
@@ -412,6 +439,22 @@
             },
             {
               "@type": "Question",
+              "name": "Who is a good psychologist near me in Manjeri or Malappuram?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Shamna is a certified Consultant Psychologist in Manjeri, Malappuram with over 8,000 consultations attended. You can visit her in person at HelloMind Clinic in Thurakkal, Manjeri by calling +91 6235 901 902, or book an online video session worldwide at shamnathetherapist.in."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What are the clinic hours and phone number for Shamna the therapist?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "HelloMind Clinic in Manjeri is open Monday to Saturday from 9:00 AM to 5:00 PM. Call +91 6235 901 902 for offline Manjeri appointments, or book 24/7 online at shamnathetherapist.in."
+              }
+            },
+            {
+              "@type": "Question",
               "name": "What conditions does Shamna the therapist treat?",
               "acceptedAnswer": {
                 "@type": "Answer",
@@ -437,6 +480,10 @@
       <main>
         <h1>Shamna Psychologist &mdash; Best Psychologist in Manjeri, Malappuram &amp; Online Worldwide</h1>
         <p>Shamna (Shamna The Therapist) is a Consultant Psychologist holding a Masters in Psychology with 8,000+ consultations attended. Trusted by clients searching for the best psychologist in Manjeri, Malappuram, and Kozhikode, and the best online psychological consultation all over the world in Malayalam and English.</p>
+        <section id="voice-summary">
+          <h2>Quick Voice Summary</h2>
+          <p>Shamna is a Consultant Psychologist holding a Masters in Psychology with over 8,000 consultations attended, offering CBT, anxiety, depression, couple, and child counselling in Malayalam and English. In-person appointments are held at HelloMind Clinic in Thurakkal, Manjeri on +91 6235 901 902 from 9 AM to 5 PM, and online video sessions are available worldwide at shamnathetherapist.in.</p>
+        </section>
         <section>
           <h2>Feeling Mentally Down, Anxious, or Overwhelmed?</h2>
           <p>Whether you are navigating low mood, anxiety, stress, grief, burnout, or relationship challenges, a confidential conversation can help you find clarity and move forward at your own pace. Instant appointment booking is available at <a href="https://www.shamnathetherapist.in/">www.shamnathetherapist.in</a>.</p>
