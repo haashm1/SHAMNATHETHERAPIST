@@ -6,7 +6,7 @@ import {
   Mail,
   MapPin,
   Phone,
-  Sparkles,
+  Brain,
   Users,
   Compass,
   ChevronDown
@@ -403,7 +403,7 @@ export default function Hero({ profile, onBookClick }) {
                   title={`Specialisation: ${spec} - Click to book consultation`}
                 >
                   <span className="marquee-item-text">{spec}</span>
-                  <span className="marquee-item-bullet" aria-hidden="true">&#x2726;</span>
+                  <span className="marquee-item-bullet" aria-hidden="true">&middot;</span>
                 </div>
               ))}
             </div>
@@ -419,7 +419,7 @@ export default function Hero({ profile, onBookClick }) {
                   title={`Specialisation: ${spec} - Click to book consultation`}
                 >
                   <span className="marquee-item-text">{spec}</span>
-                  <span className="marquee-item-bullet" aria-hidden="true">&#x2726;</span>
+                  <span className="marquee-item-bullet" aria-hidden="true">&middot;</span>
                 </div>
               ))}
             </div>
@@ -482,7 +482,7 @@ export default function Hero({ profile, onBookClick }) {
                 desc: 'Private 50-minute one-on-one sessions in Malayalam or English for depression, low mood, grief, life transitions, and self-esteem.'
               },
               {
-                icon: <Sparkles size={24} />,
+                icon: <Brain size={24} />,
                 title: 'CBT for Anxiety, OCD & Overthinking',
                 desc: 'Structured, evidence-based Cognitive Behavioural Therapy (CBT) to manage anxiety, panic attacks, OCD, and negative thought patterns.'
               },

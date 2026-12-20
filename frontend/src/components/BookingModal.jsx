@@ -758,8 +758,9 @@ export default function BookingModal({ onClose, prefillData }) {
                           sampleLocal = '';
                         }
                         return (
-                          <p style={{ fontSize: '0.78rem', color: 'var(--accent)', margin: '0.2rem 0 0.5rem 0', fontWeight: 500 }}>
-                            🌍 Booking from <strong>{userTz.replace(/_/g, ' ')}</strong>? Times shown are India Standard Time (IST){sampleLocal ? ` — e.g. ${bookingTime || therapistSlots[0] || '10:00'} IST is ${sampleLocal} your local time` : ''}.
+                          <p style={{ fontSize: '0.78rem', color: 'var(--accent)', margin: '0.2rem 0 0.5rem 0', fontWeight: 500, display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
+                            <Clock size={13} style={{ flexShrink: 0 }} />
+                            <span>Booking from <strong>{userTz.replace(/_/g, ' ')}</strong>? Times shown are India Standard Time (IST){sampleLocal ? ` — e.g. ${bookingTime || therapistSlots[0] || '10:00'} IST is ${sampleLocal} your local time` : ''}.</span>
                           </p>
                         );
                       })()}
